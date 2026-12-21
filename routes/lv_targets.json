@@ -1,0 +1,171 @@
+{
+  "template": "hochbau-neubau",
+  "extras": {
+    "15": "Türen und Tore",
+    "16": "Fenster und Verglasungen",
+    "17": "Bodenbelagsarbeiten"
+  },
+  "finishes": {
+    "tiles": "Fliesen",
+    "parquet": "Parkett",
+    "carpet": "Teppich",
+    "vinyl": "Vinyl",
+    "stone": "Naturstein",
+    "concrete": "Sichtbeton"
+  },
+  "rules": [
+    {
+      "role": "roller_box",
+      "title": "06",
+      "measure": "length",
+      "name": "Rollladenkasten",
+      "description": "Rollladenkasten, Höhe 30 cm, mit je 25 cm Auflager beidseitig über der Fensteröffnung liefern und einbauen. Revisionszugang und Anschlussdetails nach Planung."
+    },
+    {
+      "role": "blind_box",
+      "title": "06",
+      "measure": "length",
+      "name": "Jalousiekasten",
+      "description": "Jalousiekasten, Höhe 30 cm, mit je 25 cm Auflager beidseitig über der Fensteröffnung liefern und einbauen. Revisionszugang und Anschlussdetails nach Planung."
+    },
+    {
+      "role": "base_slab",
+      "title": "05",
+      "measure": "area",
+      "name": "Bodenplatte",
+      "description": "Bodenplatte nach Gründungsplan herstellen. Dicken und Bewehrung mit der Tragwerksplanung abstimmen."
+    },
+    {
+      "role": "under_slab_insulation",
+      "title": "05",
+      "measure": "area",
+      "name": "Perimeterdämmung unter Bodenplatte",
+      "description": "120 mm Perimeterdämmung unter der Bodenplatte verlegen. Eignung für die Lasten und Einbaubedingungen prüfen."
+    },
+    {
+      "role": "frost_protection_gravel",
+      "title": "03",
+      "measure": "volume",
+      "name": "Frostschutzkies",
+      "description": "Kies unter der Bodenplattendämmung einbauen und verdichten. Abrechnung nach eingebautem Volumen bei 15 cm Schichtdicke."
+    },
+    {
+      "role": "perimeter_insulation",
+      "title": "05",
+      "measure": "area",
+      "name": "Perimeterdämmung Bodenplattenrand",
+      "description": "Perimeterdämmung, 120 mm stark, an der Stirnseite der Bodenplatte umlaufend anbringen. Abrechnung nach gedämmter Stirnfläche."
+    },
+    {
+      "role": "slab_edge_insulation",
+      "title": "05",
+      "measure": "area",
+      "name": "Deckenranddämmung",
+      "description": "Deckenranddämmung, 120 mm stark, umlaufend an den Deckenstirnseiten herstellen. Abrechnung nach gedämmter Stirnfläche."
+    },
+    {
+      "role": "edge_strip",
+      "title": "11",
+      "measure": "length",
+      "name": "Randdämmstreifen",
+      "description": "Randdämmstreifen an den Raumbegrenzungen und um Aussparungen einbauen. Bereits im Estrich enthaltene Leistungen vor der Abrechnung abgleichen."
+    },
+    {
+      "role": "floor_finish",
+      "title": "17",
+      "measure": "area",
+      "name": "Bodenbelag",
+      "description": "Bodenbelag nach Raumliste liefern und verlegen. Abrechnung nach lichter Bodenfläche unter Abzug der Aussparungen."
+    },
+    {
+      "role": "wall",
+      "material": "reinforced_concrete",
+      "title": "05"
+    },
+    {
+      "role": "wall",
+      "material": "concrete",
+      "title": "05"
+    },
+    {
+      "role": "wall",
+      "material": "wood",
+      "title": "12"
+    },
+    {
+      "role": "wall",
+      "title": "06"
+    },
+    {
+      "role": "foundation",
+      "title": "05"
+    },
+    {
+      "role": "slab",
+      "title": "05"
+    },
+    {
+      "role": "cap",
+      "title": "05"
+    },
+    {
+      "role": "shaft",
+      "title": "05"
+    },
+    {
+      "role": "stair",
+      "material": "wood",
+      "title": "12"
+    },
+    {
+      "role": "stair",
+      "title": "05"
+    },
+    {
+      "role": "floor",
+      "title": "11"
+    },
+    {
+      "role": "roof",
+      "title": "12"
+    },
+    {
+      "role": "door",
+      "title": "15"
+    },
+    {
+      "role": "window",
+      "title": "16",
+      "measure": "length",
+      "name": "Fenster",
+      "description": "Fensterelement einschließlich Rahmen, Verglasung und Beschlägen nach Fensterliste liefern und einbauen. Abrechnung in laufenden Metern nach Öffnungsbreite, je Öffnung einmal, unabhängig von Flügelzahl und Kastenüberständen. Baukörperanschlüsse nach Detailplanung herstellen und Flügel einstellen. Abmessungen und Öffnungsarten vor Bestellung prüfen."
+    },
+    {
+      "role": "interior_sill",
+      "title": "16",
+      "measure": "length",
+      "name": "Fensterbank innen",
+      "description": "Innenfensterbank nach Fensterliste liefern, zuschneiden, einpassen und montieren. Abrechnung in laufenden Metern nach Öffnungsbreite, je Fenster mit Brüstung einmal. Bodentiefe Fenster entfallen."
+    },
+    {
+      "role": "exterior_sill",
+      "title": "16",
+      "measure": "length",
+      "name": "Fensterbank außen",
+      "description": "Außenfensterbank einschließlich seitlicher Abschlüsse und Anschluss an den Fensterrahmen nach Detailplanung liefern und montieren. Abrechnung in laufenden Metern nach Öffnungsbreite, je Fenster mit Brüstung einmal. Bodentiefe Fenster entfallen."
+    },
+    {
+      "role": "insect_screen",
+      "title": "16",
+      "measure": "length",
+      "name": "Insektenschutz",
+      "description": "Insektenschutz für die ausgewählten Fenster einschließlich Rahmen, Gewebe, Befestigungen und Anpassung an die Fensterprofile liefern und montieren. Abrechnung nach Öffnungsbreite in laufenden Metern."
+    }
+  ],
+  "families": {
+    "vp.hochbau.tragwerk.fundamente.perimeterdaemmung": "05",
+    "vp.hochbau.tragwerk.fundamente.streifenfundament": "05",
+    "vp.tiefbau.erdbau.planum.frostschutzschicht": "03",
+    "vp.hochbau.treppen_rampen.treppenlaeufe.treppenbereich": "05"
+  }
+}

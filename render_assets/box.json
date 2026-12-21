@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-box",
+  "name": "Buchskugel",
+  "category": "Natur",
+  "type": "Gehölz",
+  "model": "box.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 0.882,
+  "height": 0.892,
+  "depth": 0.868,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.4418,
+      0.0,
+      -0.4321
+    ],
+    [
+      0.4401,
+      0.8916,
+      0.4363
+    ]
+  ],
+  "spacing": 0.92,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 9221
+}

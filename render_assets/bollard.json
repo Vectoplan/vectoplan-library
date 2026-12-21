@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-bollard",
+  "name": "Poller",
+  "category": "Außenraum",
+  "type": "Stahl",
+  "model": "bollard.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 0.156,
+  "height": 0.91,
+  "depth": 0.156,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.078,
+      0.0,
+      -0.078
+    ],
+    [
+      0.078,
+      0.91,
+      0.078
+    ]
+  ],
+  "spacing": 0.16,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 216
+}

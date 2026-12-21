@@ -1889,9 +1889,12 @@
 
     var multipartBody = buildMultipartFormData(enrichedPayload, config.form);
 
+    var fileHeaders = buildMultipartHeaders("application/vnd.vectoplan.vplib, application/zip, application/octet-stream, application/json", requestId);
+    var projectId = new URLSearchParams(location.search).get("project_public_id");
+    if (projectId) fileHeaders["X-Vectoplan-Project-Id"] = projectId;
     var response = await fetchWithTimeout(url, {
       method: "POST",
-      headers: buildMultipartHeaders("application/vnd.vectoplan.vplib, application/zip, application/octet-stream, application/json", requestId),
+      headers: fileHeaders,
       body: multipartBody,
       credentials: "same-origin",
       cache: "no-store"

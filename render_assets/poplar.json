@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-poplar",
+  "name": "Säulenpappel",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "poplar.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 3.722,
+  "height": 13.039,
+  "depth": 3.662,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -1.776,
+      0,
+      -1.8746
+    ],
+    [
+      1.9456,
+      13.0393,
+      1.7875
+    ]
+  ],
+  "spacing": 3.28,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Populus nigra Italica",
+  "habit": "schmal",
+  "crownDiameter": 3.722,
+  "evergreen": false
+}

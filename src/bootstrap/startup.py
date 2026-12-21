@@ -42,7 +42,6 @@ from __future__ import annotations
 
 import copy
 import importlib
-import importlib.util as importlib_util
 import json
 import os
 import traceback
@@ -1503,16 +1502,7 @@ def _run_route_checks(app: Flask) -> None:
 @lru_cache(maxsize=1)
 def _load_vplib_settings_module() -> ModuleType:
     """Lädt VPLIB-Settings robust."""
-    settings_path = _resolve_src_root_from_file() / "config" / "vplib_settings.py"
-
-    if settings_path.is_file():
-        spec = importlib_util.spec_from_file_location("_vectoplan_library_startup_vplib_settings", settings_path)
-
-        if spec is not None and spec.loader is not None:
-            module = importlib_util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            return module
-
+    # Normal imports register the module before dataclasses resolve annotations.
     for module_name in ("src.config.vplib_settings", "config.vplib_settings"):
         try:
             return importlib.import_module(module_name)
@@ -1571,16 +1561,6 @@ def _run_vplib_settings_check(app: Flask) -> None:
 @lru_cache(maxsize=1)
 def _load_library_settings_module() -> ModuleType:
     """Lädt Creative-Library-Settings robust."""
-    settings_path = _resolve_src_root_from_file() / "config" / "library_settings.py"
-
-    if settings_path.is_file():
-        spec = importlib_util.spec_from_file_location("_vectoplan_library_startup_library_settings", settings_path)
-
-        if spec is not None and spec.loader is not None:
-            module = importlib_util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            return module
-
     for module_name in ("src.config.library_settings", "config.library_settings"):
         try:
             return importlib.import_module(module_name)

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-shrub",
+  "name": "Strauch",
+  "category": "Natur",
+  "type": "Gehölz",
+  "model": "shrub.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.689,
+  "height": 1.204,
+  "depth": 1.591,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.8815,
+      0,
+      -0.7697
+    ],
+    [
+      0.8076,
+      1.2041,
+      0.8214
+    ]
+  ],
+  "spacing": 1.76,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 5096
+}

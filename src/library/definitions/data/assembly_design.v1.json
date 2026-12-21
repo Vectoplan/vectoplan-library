@@ -1,0 +1,38 @@
+{
+  "revision": "2026-12-20.1",
+  "masonry": {
+    "schlagmann_spz_175": {"strengthClass": 8, "fk": 4.4},
+    "schlagmann_spz_240": {"strengthClass": 8, "fk": 4.4},
+    "schlagmann_spz_300": {"strengthClass": 8, "fk": 4.4},
+    "schlagmann_t12_115": {"strengthClass": 12, "fk": 4.7},
+    "schlagmann_s9_365": {"strengthClass": 12, "fk": 6.8}
+  },
+  "junctions": {
+    "revision": "2026-12-20.1",
+    "source": "https://www.schlagmann.de/media/upload/service/download/BaulicherSchallschutz.pdf",
+    "systems": {
+      "schlagmann_s9_365": {
+        "width": 365, "rdk": 0.85, "classInterval": 50,
+        "internalPlaster": 15, "externalPlaster": 18, "rw": 52.2,
+        "details": {
+          "embedded": {"label": "S-Pz 240 · Einbindung 245 mm · Rest 120 mm", "separator": "schlagmann_spz_240", "depth": 245},
+          "butt": {"label": "S-Pz 240 · Stumpfstoß an durchlaufender Wand", "separator": "schlagmann_spz_240", "depth": 0},
+          "interior": {"label": "T1,2 · 115 mm · Stumpfstoß · nur mit Prüfwerten", "separator": "schlagmann_t12_115", "depth": 0, "requiresEvidence": true},
+          "slab": {"label": "Stahlbetondecke 200 mm · starrer T-Stoß", "family": "concrete", "width": 200}
+        }
+      }
+    }
+  },
+  "floor": {
+    "id": "ct_cp3_eps",
+    "name": "Holzbelag · Zementestrich · CP3 · EPS",
+    "source": "Planung aus CAD-Höhe · CP3 Rohdichte mit 130 kg/m³ angesetzt · EPS als Ausgleich ohne Federwirkung · Last, Randfugen und Ausführung prüfen",
+    "layers": [
+      {"role": "cover", "material": "timber_500", "mm": 10},
+      {"role": "cement_screed", "material": "screed_2000", "mm": 60, "weight_kn_m3": 22},
+      {"role": "impact", "material": "floorrock_cp3", "mm": 30, "density_kg_m3": 130, "thermal_conductivity_w_mk": 0.035},
+      {"role": "insulation", "material": "eps_032", "minMm": 20, "maxMm": 150},
+      {"role": "core", "material": "concrete_2300", "weight_kn_m3": 25}
+    ]
+  }
+}

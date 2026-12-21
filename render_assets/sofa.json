@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-sofa",
+  "name": "Sofa",
+  "category": "Möbel",
+  "type": "Sitzmöbel",
+  "model": "sofa.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 2.12,
+  "height": 0.808,
+  "depth": 0.84,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -1.06,
+      0.0,
+      -0.42
+    ],
+    [
+      1.06,
+      0.808,
+      0.42
+    ]
+  ],
+  "spacing": 2.2,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 288
+}

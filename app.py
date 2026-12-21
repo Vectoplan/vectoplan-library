@@ -1816,6 +1816,8 @@ def create_app(config_object: Any = None) -> Flask:
     _load_library_package_health(app)
 
     _register_blueprints(app)
+    from routes.work_catalog import work_catalog
+    app.register_blueprint(work_catalog)
     _register_create_blueprint(app)
     _refresh_blueprint_registry_snapshot(app)
 

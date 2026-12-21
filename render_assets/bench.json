@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-bench",
+  "name": "Gartenbank",
+  "category": "Möbel",
+  "type": "Sitzbank",
+  "model": "bench.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.84,
+  "height": 0.915,
+  "depth": 0.51,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.92,
+      0.0,
+      -0.255
+    ],
+    [
+      0.92,
+      0.915,
+      0.255
+    ]
+  ],
+  "spacing": 1.91,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 240
+}

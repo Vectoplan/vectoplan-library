@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-rack",
+  "name": "Radbügel",
+  "category": "Mobilität",
+  "type": "Fahrradständer",
+  "model": "rack.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 0.942,
+  "height": 0.822,
+  "depth": 0.064,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.471,
+      0.0,
+      -0.032
+    ],
+    [
+      0.471,
+      0.822,
+      0.032
+    ]
+  ],
+  "spacing": 0.98,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 108
+}

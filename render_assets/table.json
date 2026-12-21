@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-table",
+  "name": "Esstisch",
+  "category": "Möbel",
+  "type": "Gartentisch",
+  "model": "table.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.86,
+  "height": 0.75,
+  "depth": 0.934,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.93,
+      0.0,
+      -0.467
+    ],
+    [
+      0.93,
+      0.75,
+      0.467
+    ]
+  ],
+  "spacing": 1.93,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 204
+}

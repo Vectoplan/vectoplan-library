@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-trough",
+  "name": "Pflanztrog",
+  "category": "Außenraum",
+  "type": "Beton",
+  "model": "trough.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.687,
+  "height": 0.852,
+  "depth": 0.526,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.8547,
+      0.0,
+      -0.2656
+    ],
+    [
+      0.8324,
+      0.8519,
+      0.2609
+    ]
+  ],
+  "spacing": 1.75,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 4984
+}

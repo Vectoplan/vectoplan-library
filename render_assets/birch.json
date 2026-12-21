@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-birch",
+  "name": "Birke",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "birch.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 4.391,
+  "height": 8.995,
+  "depth": 4.043,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -2.3186,
+      0,
+      -1.9743
+    ],
+    [
+      2.0728,
+      8.9947,
+      2.0685
+    ]
+  ],
+  "spacing": 3.86,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 55857,
+  "species": "Betula pendula",
+  "habit": "hängend",
+  "crownDiameter": 4.391,
+  "evergreen": false
+}

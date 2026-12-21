@@ -34,7 +34,7 @@
   "classification_path": "hochbau/tragwerk/fundamente",
   "source_path": "hochbau/tragwerk/fundamente/streifenfundament",
   "default_variant_id": "default",
-  "variant_count": 6,
+  "variant_count": 7,
   "spatial_mode": "contained",
   "connector_count": 0,
   "manufacturer_scope": "generic",

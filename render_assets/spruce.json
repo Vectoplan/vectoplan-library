@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-spruce",
+  "name": "Fichte",
+  "category": "Natur",
+  "type": "Nadelbaum",
+  "model": "spruce.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 5.908,
+  "height": 10.843,
+  "depth": 5.33,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -2.9481,
+      0,
+      -2.6909
+    ],
+    [
+      2.9603,
+      10.8433,
+      2.6391
+    ]
+  ],
+  "spacing": 5.2,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 50067,
+  "species": "Picea abies",
+  "habit": "Kegel",
+  "crownDiameter": 5.908,
+  "evergreen": true
+}

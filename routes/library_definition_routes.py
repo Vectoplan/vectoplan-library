@@ -27,6 +27,10 @@ resolution.
 from __future__ import annotations
 
 import importlib
+import hmac
+import os
+import re
+from datetime import datetime, timezone
 import logging
 import time
 import uuid
@@ -35,6 +39,8 @@ from types import ModuleType
 from typing import Any, Callable, Dict, Mapping
 
 from flask import Blueprint, has_request_context, jsonify, request
+from sqlalchemy.exc import IntegrityError
+from extensions import db
 
 
 LIBRARY_DEFINITION_ROUTES_COMPONENT = "routes.library_definition_routes"
@@ -60,6 +66,74 @@ library_definition_bp = Blueprint(
 
 # ---------------------------------------------------------------------------
 # Lazy service imports
+
+
+class AssemblyRevision(db.Model):
+    __tablename__ = "project_assemblies"
+    tenant = db.Column(db.String(64), primary_key=True)
+    assembly_id = db.Column(db.String(32), primary_key=True)
+    version = db.Column(db.Integer, primary_key=True)
+    payload = db.Column(db.JSON, nullable=False)
+    created = db.Column(db.DateTime(timezone=True), nullable=False)
+
+
+@library_definition_bp.route("/assemblies/<tenant>", methods=["GET", "PUT"])
+def project_assemblies(tenant):
+    from src.library.services.assemblies import resolve, thermal_catalog, acoustic_catalog, DESIGN
+    token = os.environ.get("VECTOPLAN_MODEL_KEY")
+    if (not token or not re.fullmatch("[a-f0-9]{64}", tenant)
+            or not hmac.compare_digest(token.encode(), request.headers.get("X-Service-API-Key", "").encode())):
+        return jsonify(message="Dienstzugriff erforderlich."), 403
+    rows = AssemblyRevision.query.filter_by(tenant=tenant)
+    if request.method == "GET":
+        latest = rows.with_entities(AssemblyRevision.assembly_id, db.func.max(AssemblyRevision.version).label(
+            "version")).group_by(AssemblyRevision.assembly_id).subquery()
+        heads = rows.join(latest, (latest.c.assembly_id == AssemblyRevision.assembly_id)
+                          & (latest.c.version == AssemblyRevision.version))
+        return jsonify(items=[r.payload for r in heads.order_by(AssemblyRevision.created.desc())],
+                       thermal=thermal_catalog(), acoustic=acoustic_catalog(), design=DESIGN)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(message="Aufbau fehlt."), 400
+    key, version = data.get("id"), data.get("version", 0)
+    if (type(version) is not int or version < 0 or
+            (key is not None and (not isinstance(key, str) or not re.fullmatch("[a-f0-9]{32}", key)))):
+        return jsonify(message="Versionsangabe prüfen."), 400
+    previous = rows.filter_by(assembly_id=key).order_by(AssemblyRevision.version.desc()).first() if key else None
+    conflict = "Aufbau inzwischen geändert. Bitte neu öffnen."
+    if (key and not previous) or (previous.version if previous else 0) != version:
+        return jsonify(message=conflict), 409
+    try:
+        payload = resolve(data)
+    except ValueError as exc:
+        return jsonify(message=str(exc)), 422
+    if previous and any(previous.payload[k] != payload[k] for k in ("role","family","bearing","width","finishMm")):
+        return jsonify(message="Für einen anderen CAD-Typ einen neuen Aufbau anlegen."), 422
+    key = key or uuid.uuid4().hex
+    payload.update(id=key, version=version+1)
+    db.session.add(AssemblyRevision(tenant=tenant, assembly_id=key, version=version+1, payload=payload,
+                                    created=datetime.now(timezone.utc)))
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        return jsonify(message=conflict), 409
+    return jsonify(item=payload)
+
+
+@library_definition_bp.get("/acoustic-materials")
+def acoustic_materials():
+    from src.library.services.acoustic_materials import acoustic_catalog
+    return jsonify(acoustic_catalog())
+
+
+@library_definition_bp.get("/thermal-materials")
+def thermal_materials():
+    """Only public, versioned catalog entries, no project or tenant data."""
+    from src.library.services.thermal_materials import thermal_catalog
+    return jsonify(thermal_catalog())
+
+
 # ---------------------------------------------------------------------------
 
 @lru_cache(maxsize=1)

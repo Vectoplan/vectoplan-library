@@ -173,6 +173,53 @@ def creative_library_user_resolved() -> Response:
     return creative_library_user_root()
 
 
+@creative_library_user_bp.get("/render-models")
+@creative_library_user_bp.get("/render-models/<version>")
+def render_models(version=None):
+    """Serve the bundled catalogue and current visible system GLBs."""
+    from pathlib import Path
+    import hmac
+    import os
+    from models.library_files import LibraryFile as File, LibraryFileVersion as Version, db
+    secret = os.environ.get("VISUALIZATION_LIBRARY_SECRET", "")
+    if len(secret) < 24 or not hmac.compare_digest(secret.encode(), request.headers.get("X-Render-Key","").encode()):
+        return jsonify(error="forbidden"), 403
+    import json
+    root=Path(__file__).resolve().parents[1]/"render_assets"
+    if version and version.startswith("vp-"):
+        key=version[3:]
+        if key.isascii() and key.isalpha() and key.islower() and len(key)<=20:
+            file=root/(key+".glb")
+            if file.is_file() and file.with_suffix(".json").is_file():
+                return Response(file.read_bytes(),mimetype="model/gltf-binary")
+        return jsonify(error="not_found"), 404
+    if version is not None:
+        if not (version.isascii() and version.isdigit() and len(version)<=18):
+            return jsonify(error="not_found"), 404
+        version=int(version)
+    rows = (db.session.query(Version.id, File.original_filename, Version.size_bytes)
+            .select_from(File).join(Version, Version.id == File.current_version_id)
+            .filter(Version.file_id==File.id, File.source_scope=="system", File.owner_user_id.is_(None),
+                    File.deleted_at.is_(None), File.visible.is_(True), File.active.is_(True),
+                    File.status=="active", Version.status=="active", Version.active.is_(True),
+                    db.func.lower(Version.extension).in_(["glb",".glb"]), Version.binary_data.is_not(None),
+                    Version.size_bytes.between(20,64*1024**2)))
+    if version is None:
+        result=[]
+        for file in sorted(root.glob("*.glb")):
+            metadata=file.with_suffix(".json")
+            if metadata.is_file():
+                item=json.loads(metadata.read_text(encoding="utf-8"))
+                result.append({**item,"id":"vp-"+file.stem,"bytes":file.stat().st_size,"builtin":True})
+        result.extend({"id":str(i),"name":n or "Modell","bytes":b}
+                      for i,n,b in rows.order_by(File.original_filename).limit(500))
+        return jsonify(items=result)
+    row=rows.add_columns(Version.binary_data).filter(Version.id==version).first()
+    if not row or not bytes(row[3]).startswith(b"glTF"):
+        return jsonify(error="not_found"), 404
+    return Response(bytes(row[3]),mimetype="model/gltf-binary")
+
+
 @creative_library_user_bp.get("/inventory")
 def creative_library_user_inventory() -> Response:
     """

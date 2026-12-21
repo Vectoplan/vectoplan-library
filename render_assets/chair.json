@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-chair",
+  "name": "Terrassenstuhl",
+  "category": "Möbel",
+  "type": "Sitzmöbel",
+  "model": "chair.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 0.51,
+  "height": 0.909,
+  "depth": 0.514,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.255,
+      0.0,
+      -0.257
+    ],
+    [
+      0.255,
+      0.9085,
+      0.257
+    ]
+  ],
+  "spacing": 0.53,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 204
+}

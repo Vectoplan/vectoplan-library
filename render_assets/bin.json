@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-bin",
+  "name": "Abfallkorb",
+  "category": "Außenraum",
+  "type": "Stadtmöbel",
+  "model": "bin.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 0.508,
+  "height": 0.79,
+  "depth": 0.511,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.2542,
+      0.0,
+      -0.2557
+    ],
+    [
+      0.2542,
+      0.79,
+      0.2557
+    ]
+  ],
+  "spacing": 0.53,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 576
+}

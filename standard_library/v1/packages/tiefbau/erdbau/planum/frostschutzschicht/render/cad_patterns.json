@@ -299,6 +299,23 @@
         "foreground_color": "#202020",
         "background_color": "#FFFFFF"
       }
+    },
+    {
+      "variant_id": "150_mm",
+      "cut": {
+        "pattern_id": "gravel",
+        "scale": 1.0,
+        "rotation_deg": 0.0,
+        "foreground_color": "#202020",
+        "background_color": "#FFFFFF"
+      },
+      "surface": {
+        "pattern_id": "crushed_stone",
+        "scale": 1.0,
+        "rotation_deg": 0.0,
+        "foreground_color": "#202020",
+        "background_color": "#FFFFFF"
+      }
     }
   ]
 }

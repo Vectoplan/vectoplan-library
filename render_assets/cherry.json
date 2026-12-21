@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-cherry",
+  "name": "Zierkirsche",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "cherry.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 5.469,
+  "height": 5.417,
+  "depth": 5.296,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -2.582,
+      0,
+      -2.6398
+    ],
+    [
+      2.887,
+      5.4167,
+      2.6566
+    ]
+  ],
+  "spacing": 4.81,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Prunus serrulata",
+  "habit": "Blüte",
+  "crownDiameter": 5.469,
+  "evergreen": false
+}
