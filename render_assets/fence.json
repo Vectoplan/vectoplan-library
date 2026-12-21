@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-fence",
+  "name": "Lamellenzaun",
+  "category": "Außenraum",
+  "type": "Zaun",
+  "model": "fence.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.982,
+  "height": 1.772,
+  "depth": 0.064,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.991,
+      0.0,
+      -0.032
+    ],
+    [
+      0.991,
+      1.772,
+      0.032
+    ]
+  ],
+  "spacing": 2.06,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 324
+}

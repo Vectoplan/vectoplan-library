@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-lounger",
+  "name": "Loungesessel",
+  "category": "Möbel",
+  "type": "Sitzmöbel",
+  "model": "lounger.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 0.9,
+  "height": 0.808,
+  "depth": 0.84,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.45,
+      0.0,
+      -0.42
+    ],
+    [
+      0.45,
+      0.808,
+      0.42
+    ]
+  ],
+  "spacing": 0.94,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 240
+}

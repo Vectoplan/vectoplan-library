@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-apple",
+  "name": "Apfelbaum",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "apple.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 4.954,
+  "height": 4.578,
+  "depth": 4.521,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -2.4334,
+      0,
+      -2.2224
+    ],
+    [
+      2.5209,
+      4.5776,
+      2.2988
+    ]
+  ],
+  "spacing": 4.36,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Malus domestica",
+  "habit": "breit",
+  "crownDiameter": 4.954,
+  "evergreen": false
+}

@@ -1760,7 +1760,8 @@ def _initialize_routes_state(app: Flask) -> None:
         if route not in route_rules
     ]
 
-    expected_blueprints = ("vplib_bp", "library_bp")
+    # Flask registers a blueprint under its name, not the Python variable.
+    expected_blueprints = ("vplib", "library_bp")
     missing_blueprints = [
         name
         for name in expected_blueprints

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-beech",
+  "name": "Rotbuche",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "beech.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 7.369,
+  "height": 10.507,
+  "depth": 8.148,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.7479,
+      0,
+      -4.0265
+    ],
+    [
+      3.6213,
+      10.507,
+      4.1211
+    ]
+  ],
+  "spacing": 7.17,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Fagus sylvatica",
+  "habit": "oval",
+  "crownDiameter": 8.148,
+  "evergreen": false
+}

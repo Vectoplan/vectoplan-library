@@ -1,0 +1,95 @@
+{
+  "schema": "vplib.acoustic.v1",
+  "revision": "2026-12-20.3",
+  "floorInsulation": [
+    {"id":"floorrock_cp3","name":"ROCKWOOL Floorrock Acoustic CP3","stiffness":{"13":30,"20":30,"30":19,"40":16},
+     "source":"https://www.rockwool.com/de/floorrock-acoustic-cp3/","conditions":"SD in MN/m³ nach Lieferdicke in mm. Anwendungsbereich und zulässige Last prüfen."}
+  ],
+  "components": [
+    {"id":"huga_sk1","kind":"unit","name":"HUGA SK1","testRw":32,"conditions":"Prüfwert Rw,P. Einbau, Fugen und Bodendichtung belegen.","source":"https://www.huga.de/securedownload/?cHash=8ed4fd7de21b6c921ffdb78b179c4b4f&tx_netlib_securedownload%5Baction%5D=download&tx_netlib_securedownload%5Bcontroller%5D=File&tx_netlib_securedownload%5Bfile%5D=1222&tx_netlib_securedownload%5Bsrc%5D=526#page=197"},
+    {"id":"huga_sk3","kind":"unit","name":"HUGA SK3","testRw":42,"conditions":"Prüfwert Rw,P. Einbau, Fugen und Bodendichtung belegen.","source":"https://www.huga.de/securedownload/?cHash=8ed4fd7de21b6c921ffdb78b179c4b4f&tx_netlib_securedownload%5Baction%5D=download&tx_netlib_securedownload%5Bcontroller%5D=File&tx_netlib_securedownload%5Bfile%5D=1222&tx_netlib_securedownload%5Bsrc%5D=526#page=197"},
+    {"id":"internorm_kf310","kind":"window","name":"Internorm KF 310","conditions":"33–45 dB je Ausführung. Exakten Fensterwert einschließlich Rahmen und Abmessungen belegen.","source":"https://connect.internorm.com/fileadmin/Internorm/Marketing-Vertrieb/Downloads-Website/General/Fenster-und-Tuerenbuch/Internorm-FENSTER-TUERENBUCH-CHde.pdf#page=68"},
+    {"id":"tronsole_f","kind":"flight","name":"Schöck Tronsole F","conditions":"Fertigteiltreppenlauf an Podest. Typ, Laststufe, Randfugen und Anschlussnachweis erforderlich.","source":"https://www.schoeck.com/de-lu/produkte/tronsole-f-treppenauflager"},
+    {"id":"helios_kwl_ec45","kind":"plant","name":"Helios KWL EC 45","inlet":44,"conditions":"Dn,e,w des Außenluftdurchlasses. Betriebsstufe und Übertragung zum Empfangsraum gesondert belegen.","source":"https://global.heliosventilatoren.de/mediadata/product/mbv/KWL_EC_45_82328-001_1217.pdf#page=7"}
+  ],
+  "families": {
+    "masonry": {"name": "Mauerwerk", "construction": "massive", "planningMaterial": "brick_850"},
+    "spz": {"name": "Schallschutzziegel", "construction": "massive"},
+    "concrete": {"name": "Beton", "construction": "massive", "planningMaterial": "concrete_2300", "method": "solidConcrete"},
+    "aerated": {"name": "Porenbeton", "construction": "massive"},
+    "timber": {"name": "Holzbau", "construction": "light", "planningMaterial": "timber_500"},
+    "steel": {"name": "Stahlbau"},
+    "drywall": {"name": "Trockenbau", "construction": "light"}
+  },
+  "systems": [
+    {
+      "id": "schlagmann_spz_175",
+      "weight_kn_m3": 20, "thermal_conductivity_w_mk": 0.8,
+      "mass_kg_m2": 363, "rigid": true,
+      "massSource": "https://www.schlagmann.de/media/upload/service/download/BaulicherSchallschutz.pdf#page=55",
+      "name": "Schlagmann POROTON S-Pz 175",
+      "family": "spz",
+      "width_mm": 175,
+      "rdk": "2,0",
+      "rw_db": 56.9,
+      "conditions": "Normalbeton ab C20/25, vollständig verfüllt, beidseitig je 15 mm Kalk-Gipsputz. Rw ohne Flanken.",
+      "source": "https://www.schlagmann.de/media/upload/service/datenblaetter/Schallschutz/S-Pz.pdf",
+      "edition": "01.01.2026 · S. 1"
+    },
+    {
+      "id": "schlagmann_spz_240",
+      "weight_kn_m3": 20, "thermal_conductivity_w_mk": 0.8,
+      "mass_kg_m2": 486, "rigid": true,
+      "massSource": "https://www.schlagmann.de/media/upload/service/download/BaulicherSchallschutz.pdf#page=55",
+      "name": "Schlagmann POROTON S-Pz 240",
+      "family": "spz",
+      "width_mm": 240,
+      "rdk": "2,0",
+      "rw_db": 60.8,
+      "conditions": "Normalbeton ab C20/25, vollständig verfüllt, beidseitig je 15 mm Kalk-Gipsputz. Rw ohne Flanken.",
+      "source": "https://www.schlagmann.de/media/upload/service/datenblaetter/Schallschutz/S-Pz.pdf",
+      "edition": "01.01.2026 · S. 1"
+    },
+    {
+      "id": "schlagmann_spz_300",
+      "weight_kn_m3": 20, "thermal_conductivity_w_mk": 0.8,
+      "name": "Schlagmann POROTON S-Pz 300",
+      "family": "spz",
+      "width_mm": 300,
+      "rdk": "2,0",
+      "rw_db": 63.6,
+      "conditions": "Normalbeton ab C20/25, vollständig verfüllt, beidseitig je 15 mm Kalk-Gipsputz. Rw ohne Flanken.",
+      "source": "https://www.schlagmann.de/media/upload/service/datenblaetter/Schallschutz/S-Pz.pdf",
+      "edition": "01.01.2026 · S. 1"
+    },
+    {
+      "id":"schlagmann_t12_115","family":"masonry","role":"interior","width_mm":115,"name":"Schlagmann Planziegel T1,2 · 115",
+      "weight_kn_m3": 13, "thermal_conductivity_w_mk": 0.5,
+      "rdk":"1,2","mass_kg_m2":157,"rw_db":45.6,"rigid":true,
+      "conditions":"Dünnbettmörtel, beidseitig Putz je 15 kg/m². Rechenansatz nach RDK und Dicke, Eignung des Lochbilds prüfen.",
+      "source":"https://www.schlagmann.de/media/upload/service/datenblaetter/Planziegel-innen/T1-2.pdf",
+      "massSource":"https://www.schlagmann.de/media/upload/service/download/BaulicherSchallschutz.pdf#page=55","edition":"Baulicher Schallschutz · S. 55"
+    },
+    {
+      "id":"schlagmann_s9_365","family":"masonry","role":"exterior","width_mm":365,"name":"Schlagmann POROTON S9 · 365",
+      "weight_kn_m3": 10, "thermal_conductivity_w_mk": 0.09,
+      "rdk":"0,85","rw_db":52.2,"conditions":"Rw,Bau,ref inkl. beidseitigem Putz. Flanken und Anschlüsse nur mit passenden Systemkennwerten.",
+      "source":"https://www.schlagmann.de/media/upload/service/datenblaetter/Planziegel-aussen/S9.pdf","edition":"01.01.2026 · S. 1"
+    },
+    {
+      "id": "schlagmann_pzi_115_m5",
+      "weight_kn_m3": 18,
+      "nonBearing": true,
+      "name": "Schlagmann POROTON Pz-I 115 · M5",
+      "family": "masonry",
+      "role": "interior",
+      "width_mm": 115,
+      "rdk": "1,8",
+      "mass_kg_m2": 227,
+      "rw_db": 50.6,
+      "conditions": "Nur nicht tragende Installationswand, mit M5 verfüllt, beidseitiger Putz zusammen 30 kg/m². Rw ohne Flanken.",
+      "source": "https://www.schlagmann.de/media/upload/service/datenblaetter/Schallschutz/Pz-I.pdf",
+      "edition": "01.01.2026 · S. 1"
+    }
+  ]
+}

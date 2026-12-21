@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-cypress",
+  "name": "Zypresse",
+  "category": "Natur",
+  "type": "Nadelbaum",
+  "model": "cypress.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.95,
+  "height": 5.986,
+  "depth": 1.88,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.981,
+      0,
+      -1.0125
+    ],
+    [
+      0.9687,
+      5.9858,
+      0.8671
+    ]
+  ],
+  "spacing": 1.72,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 50067,
+  "species": "Cupressus sempervirens",
+  "habit": "Säule",
+  "crownDiameter": 1.95,
+  "evergreen": true
+}

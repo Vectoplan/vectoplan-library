@@ -1235,7 +1235,8 @@ def create_download() -> Response:
         if vplib_uid:
             file_response.headers["X-VECTOPLAN-VPLIB-UID"] = str(vplib_uid)
 
-        return file_response
+        from project_files import publish_response
+        return publish_response(file_response, "package", vplib_uid or filename, filename, content)
     except CreateRouteError as exc:
         failure = _create_route_error_payload(exc, route="download", request_id=request_id)
         return _json_response(failure, exc.http_status, request_id=request_id)

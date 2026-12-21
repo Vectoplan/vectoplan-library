@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "vplib_uid": "fdf3231f-2144-58ce-8302-3cd774489191",
+  "family_id": "vp.hochbau.tragwerk.fundamente.perimeterdaemmung",
+  "slug": "perimeterdaemmung",
+  "label": "Perimeterdämmung unter Bodenplatte",
+  "description": "XPS unter der Bodenplatte. Produkt und zulässige Beanspruchung nach Planung.",
+  "object_kind": "cell_block",
+  "family_profile_id": "simple_cell_block",
+  "variant_profile_id": "simple_cell_block.v1",
+  "status": "draft",
+  "language": "de",
+  "manufacturer_scope": "generic",
+  "manufacturer": null
+}

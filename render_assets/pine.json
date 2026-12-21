@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-pine",
+  "name": "Kiefer",
+  "category": "Natur",
+  "type": "Nadelbaum",
+  "model": "pine.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 6.643,
+  "height": 10.612,
+  "depth": 6.449,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.6491,
+      0,
+      -3.3333
+    ],
+    [
+      2.9938,
+      10.6119,
+      3.1159
+    ]
+  ],
+  "spacing": 5.85,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Pinus sylvestris",
+  "habit": "Schirm",
+  "crownDiameter": 6.643,
+  "evergreen": true
+}

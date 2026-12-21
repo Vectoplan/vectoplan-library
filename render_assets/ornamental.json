@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-ornamental",
+  "name": "Ziergras",
+  "category": "Natur",
+  "type": "Gras",
+  "model": "ornamental.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.042,
+  "height": 0.608,
+  "depth": 1.026,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.5435,
+      0,
+      -0.5376
+    ],
+    [
+      0.4985,
+      0.608,
+      0.4888
+    ]
+  ],
+  "spacing": 1.08,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 2010
+}

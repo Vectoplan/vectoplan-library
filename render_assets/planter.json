@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-planter",
+  "name": "Pflanzkübel",
+  "category": "Natur",
+  "type": "Topfpflanze",
+  "model": "planter.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 1.024,
+  "height": 1.428,
+  "depth": 1.06,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -0.5044,
+      0.0,
+      -0.5218
+    ],
+    [
+      0.5197,
+      1.4277,
+      0.5377
+    ]
+  ],
+  "spacing": 1.1,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 3716
+}

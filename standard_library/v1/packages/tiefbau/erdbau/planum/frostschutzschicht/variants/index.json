@@ -3,7 +3,7 @@
   "family_profile_id": "simple_cell_block",
   "variant_profile_id": "simple_cell_block.v1",
   "default_variant_id": "default",
-  "variant_count": 8,
+  "variant_count": 9,
   "variants": [
     {
       "variant_id": "default",
@@ -86,6 +86,17 @@
       "variant_id": "600_mm",
       "variant_key": "600_mm",
       "label": "600 mm",
+      "description": "",
+      "family_profile_id": "simple_cell_block",
+      "variant_profile_id": "simple_cell_block.v1",
+      "is_default": false,
+      "active": true,
+      "visible": true
+    },
+    {
+      "variant_id": "150_mm",
+      "variant_key": "150_mm",
+      "label": "150 mm",
       "description": "",
       "family_profile_id": "simple_cell_block",
       "variant_profile_id": "simple_cell_block.v1",

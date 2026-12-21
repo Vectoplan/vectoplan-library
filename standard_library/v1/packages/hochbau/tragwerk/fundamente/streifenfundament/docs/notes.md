@@ -9,7 +9,7 @@
 - Manufacturer scope: `generic`
 - Manufacturer locations: `0`
 - Manufacturer territories: `0`
-- Pricing rules: `6`
+- Pricing rules: `7`
 - Complete pricing rules: `0`
 - Taxonomy version: `v1`
 - Classification: `hochbau/tragwerk/fundamente`

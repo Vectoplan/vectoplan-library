@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-copperbeech",
+  "name": "Blutbuche",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "copperbeech.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 7.719,
+  "height": 9.255,
+  "depth": 8.151,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.9671,
+      0,
+      -3.8827
+    ],
+    [
+      3.7515,
+      9.255,
+      4.2685
+    ]
+  ],
+  "spacing": 7.17,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Fagus sylvatica Purpurea",
+  "habit": "breit",
+  "crownDiameter": 8.151,
+  "evergreen": false
+}

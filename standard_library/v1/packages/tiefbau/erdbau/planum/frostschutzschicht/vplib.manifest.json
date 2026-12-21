@@ -34,7 +34,7 @@
   "classification_path": "tiefbau/erdbau/planum",
   "source_path": "tiefbau/erdbau/planum/frostschutzschicht",
   "default_variant_id": "default",
-  "variant_count": 8,
+  "variant_count": 9,
   "spatial_mode": "contained",
   "connector_count": 0,
   "manufacturer_scope": "generic",

@@ -176,10 +176,10 @@ def test_standard_library_v1_is_complete_and_every_family_embeds_patterns() -> N
     manifests = sorted(package_root.rglob("vplib.manifest.json"))
     pattern_documents = sorted(package_root.rglob("render/cad_patterns.json"))
 
-    assert catalog["family_count"] == 54
+    assert catalog["family_count"] == 55
     assert catalog["variant_count"] >= 300
     assert len(catalog["content_revision"]) == 64
-    assert catalog["domain_counts"] == {"hochbau": 22, "ingenieurbau": 16, "tiefbau": 16}
+    assert catalog["domain_counts"] == {"hochbau": 23, "ingenieurbau": 16, "tiefbau": 16}
     assert len(manifests) == catalog["family_count"]
     assert len(pattern_documents) == catalog["family_count"]
     assert sum(item["variant_count"] for item in catalog["families"]) == catalog["variant_count"]
@@ -313,7 +313,9 @@ def test_standard_library_source_overlay_replaces_stale_variants_and_adds_new_fa
     by_family = {item["family_id"]: item for item in items}
     pipe = by_family["vp.tiefbau.leitungen.abwasserleitungen.kanalrohr"]
 
-    assert len(items) == 54
+    assert len(items) == 55
+    xps = by_family["vp.hochbau.tragwerk.fundamente.perimeterdaemmung"]
+    assert xps["variants"][0]["definition_values"]["dimensions.thickness_mm"] == 120
     assert pipe["name"] == "Kanalrohr"
     assert pipe["variants"][0]["id"] == 123
     assert pipe["variants"][0]["definition_values"]["geometry.profile_id"] == "pipe_segment"

@@ -1,0 +1,17 @@
+{
+  "targets": {
+    "bibliothek": {
+      "label": "Bauteilbibliothek",
+      "path": "04_Pläne"
+    }
+  },
+  "documents": {
+    "package": {
+      "system": "bibliothek",
+      "label": "Bauteilbibliothek",
+      "extensions": [
+        ".vplib"
+      ]
+    }
+  }
+}

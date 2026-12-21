@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-plane",
+  "name": "Platane",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "plane.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 8.509,
+  "height": 10.478,
+  "depth": 8.972,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.892,
+      0,
+      -4.7532
+    ],
+    [
+      4.6172,
+      10.4783,
+      4.2191
+    ]
+  ],
+  "spacing": 7.9,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Platanus × acerifolia",
+  "habit": "breit",
+  "crownDiameter": 8.972,
+  "evergreen": false
+}

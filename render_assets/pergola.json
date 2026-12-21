@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-pergola",
+  "name": "Pergola",
+  "category": "Außenraum",
+  "type": "Holzbau",
+  "model": "pergola.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 3.8,
+  "height": 2.66,
+  "depth": 2.94,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -1.9,
+      0.0,
+      -1.47
+    ],
+    [
+      1.9,
+      2.66,
+      1.47
+    ]
+  ],
+  "spacing": 3.95,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 252
+}

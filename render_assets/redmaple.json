@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-redmaple",
+  "name": "Herbstahorn",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "redmaple.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 5.392,
+  "height": 6.794,
+  "depth": 5.574,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -2.7086,
+      0,
+      -2.753
+    ],
+    [
+      2.6837,
+      6.7942,
+      2.821
+    ]
+  ],
+  "spacing": 4.91,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Acer rubrum",
+  "habit": "rund",
+  "crownDiameter": 5.574,
+  "evergreen": false
+}

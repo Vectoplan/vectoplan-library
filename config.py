@@ -798,7 +798,7 @@ class BaseConfig:
     SRC_ROOT = SRC_ROOT
 
     BOOTSTRAP_ROOT = _build_path("src", "bootstrap")
-    ROUTES_ROOT = _build_path("src", "routes")
+    ROUTES_ROOT = _build_path("routes")
     SERVICES_ROOT = _build_path("src", "services")
     CONFIG_ROOT = _build_path("src", "config")
     VPLIB_ROOT = _build_path("src", "vplib")

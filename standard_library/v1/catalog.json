@@ -1,9 +1,9 @@
 {
   "catalog_version": "1.0.0",
-  "content_revision": "7d680f95ed0bdd812db0c2a8987652ad6bf48df058ee334cc9d0a1e26fb265e6",
+  "content_revision": "4e959ef28886fc66670a5d4299cdbc08b93db7fa6d81b673e1ec5cc9dfb75ecd",
   "created_at": "2026-08-11T00:00:00Z",
   "domain_counts": {
-    "hochbau": 22,
+    "hochbau": 23,
     "ingenieurbau": 16,
     "tiefbau": 16
   },
@@ -220,6 +220,20 @@
     },
     {
       "category": "tragwerk",
+      "cut_pattern_id": "eps",
+      "domain": "hochbau",
+      "embedded_pattern_count": 2,
+      "family_id": "vp.hochbau.tragwerk.fundamente.perimeterdaemmung",
+      "family_slug": "perimeterdaemmung",
+      "name": "Perimeterdämmung unter Bodenplatte",
+      "source_path": "hochbau/tragwerk/fundamente/perimeterdaemmung",
+      "subcategory": "fundamente",
+      "surface_pattern_id": "rigid_foam",
+      "variant_count": 1,
+      "vplib_uid": "fdf3231f-2144-58ce-8302-3cd774489191"
+    },
+    {
+      "category": "tragwerk",
       "cut_pattern_id": "concrete_reinforced",
       "domain": "hochbau",
       "embedded_pattern_count": 2,
@@ -229,7 +243,7 @@
       "source_path": "hochbau/tragwerk/fundamente/streifenfundament",
       "subcategory": "fundamente",
       "surface_pattern_id": "concrete_plain",
-      "variant_count": 6,
+      "variant_count": 7,
       "vplib_uid": "9e0ebfe3-3a5e-53f3-b06a-8dcd8960624d"
     },
     {
@@ -607,7 +621,7 @@
       "source_path": "tiefbau/erdbau/planum/frostschutzschicht",
       "subcategory": "planum",
       "surface_pattern_id": "crushed_stone",
-      "variant_count": 8,
+      "variant_count": 9,
       "vplib_uid": "8c65cf12-4e9b-5ca2-bd0b-6136e9d4b679"
     },
     {
@@ -765,9 +779,9 @@
       "vplib_uid": "670627ce-ffe8-5fb1-93f6-14ee840e565a"
     }
   ],
-  "family_count": 54,
+  "family_count": 55,
   "generator": "scripts/build_standard_library_v1.py",
   "schema_version": "vectoplan.standard_library.catalog.v1",
   "source_root": "standard_library/v1/packages",
-  "variant_count": 359
+  "variant_count": 362
 }

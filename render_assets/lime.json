@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-lime",
+  "name": "Winterlinde",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "lime.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 6.906,
+  "height": 9.722,
+  "depth": 7.175,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.5294,
+      0,
+      -3.5118
+    ],
+    [
+      3.3769,
+      9.7219,
+      3.6637
+    ]
+  ],
+  "spacing": 6.31,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Tilia cordata",
+  "habit": "oval",
+  "crownDiameter": 7.175,
+  "evergreen": false
+}

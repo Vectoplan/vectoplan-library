@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-oak",
+  "name": "Eiche",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "oak.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 7.037,
+  "height": 7.804,
+  "depth": 6.753,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.8462,
+      0,
+      -3.385
+    ],
+    [
+      3.1911,
+      7.8044,
+      3.3681
+    ]
+  ],
+  "spacing": 6.19,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Quercus robur",
+  "habit": "breit",
+  "crownDiameter": 7.037,
+  "evergreen": false
+}

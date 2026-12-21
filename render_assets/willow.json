@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-willow",
+  "name": "Trauerweide",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "willow.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 7.106,
+  "height": 7.496,
+  "depth": 7.465,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.9606,
+      0,
+      -3.5798
+    ],
+    [
+      3.1451,
+      7.4959,
+      3.8852
+    ]
+  ],
+  "spacing": 6.57,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 54207,
+  "species": "Salix alba Tristis",
+  "habit": "hängend",
+  "crownDiameter": 7.465,
+  "evergreen": false
+}

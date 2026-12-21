@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-maple",
+  "name": "Ahorn",
+  "category": "Natur",
+  "type": "Laubbaum",
+  "model": "maple.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 6.515,
+  "height": 7.683,
+  "depth": 5.888,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -3.2852,
+      0,
+      -2.8616
+    ],
+    [
+      3.2296,
+      7.6825,
+      3.026
+    ]
+  ],
+  "spacing": 5.73,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 64063,
+  "species": "Acer platanoides",
+  "habit": "rund",
+  "crownDiameter": 6.515,
+  "evergreen": false
+}

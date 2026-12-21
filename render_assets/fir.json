@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-fir",
+  "name": "Blautanne",
+  "category": "Natur",
+  "type": "Nadelbaum",
+  "model": "fir.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 4.365,
+  "height": 7.703,
+  "depth": 4.869,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -2.0917,
+      0,
+      -2.5471
+    ],
+    [
+      2.2736,
+      7.7026,
+      2.322
+    ]
+  ],
+  "spacing": 4.28,
+  "scaleRange": [
+    0.78,
+    1.15
+  ],
+  "triangles": 50067,
+  "species": "Abies concolor",
+  "habit": "Kegel",
+  "crownDiameter": 4.869,
+  "evergreen": true
+}

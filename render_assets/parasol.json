@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "vp-parasol",
+  "name": "Sonnenschirm",
+  "category": "Möbel",
+  "type": "Sonnenschutz",
+  "model": "parasol.glb",
+  "unit": "m",
+  "upAxis": "Y",
+  "width": 2.985,
+  "height": 2.52,
+  "depth": 2.985,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds": [
+    [
+      -1.4923,
+      0.0,
+      -1.4923
+    ],
+    [
+      1.4923,
+      2.52,
+      1.4923
+    ]
+  ],
+  "spacing": 3.1,
+  "scaleRange": [
+    1,
+    1
+  ],
+  "triangles": 288
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "vplib.thermal.v1",
+  "revision": "2026-12-18.1",
+  "materials": [
+    {
+      "id": "brick_850",
+      "name": "Hochlochziegel A+B",
+      "thermal_conductivity_w_mk": 0.41,
+      "density_kg_m3": 850,
+      "source": "Wärmeschutzmuster · S. 7–8",
+      "aliases": [
+        "wand_mauerwerk",
+        "masonry",
+        "brick",
+        "mauerwerk",
+        "ziegel"
+      ],
+      "status": "planning"
+    },
+    {
+      "id": "concrete_2300",
+      "name": "Stahlbeton",
+      "thermal_conductivity_w_mk": 2.3,
+      "density_kg_m3": 2300,
+      "source": "https://planen-mit-backstein.ziegel.de/sites/default/files/pdf/4_Detailzeichnungen_0.pdf#page=31",
+      "aliases": [
+        "concrete",
+        "reinforced_concrete",
+        "decke_stahlbeton",
+        "stahlbeton",
+        "beton",
+        "stahlbetondecke"
+      ],
+      "status": "planning"
+    },
+    {
+      "id": "timber_500",
+      "name": "Nadelholz",
+      "thermal_conductivity_w_mk": 0.13,
+      "density_kg_m3": 500,
+      "source": "https://www.dataholz.eu/fileadmin/dataholz/media/baustoffe/Datenblaetter_de/kvh.de_01.pdf#page=2",
+      "aliases": [
+        "timber",
+        "wood",
+        "wand_holz",
+        "decke_holz",
+        "holz"
+      ],
+      "status": "planning"
+    },
+    {
+      "id": "screed_2000",
+      "name": "Estrich",
+      "thermal_conductivity_w_mk": 1.4,
+      "density_kg_m3": 2000,
+      "source": "https://planen-mit-backstein.ziegel.de/sites/default/files/pdf/4_Detailzeichnungen_0.pdf#page=31",
+      "aliases": [
+        "estrich",
+        "screed"
+      ],
+      "status": "planning"
+    },
+    {
+      "id": "plaster_1400",
+      "name": "Innenputz",
+      "thermal_conductivity_w_mk": 0.7,
+      "density_kg_m3": 1400,
+      "source": "https://planen-mit-backstein.ziegel.de/sites/default/files/pdf/4_Detailzeichnungen_0.pdf#page=31",
+      "aliases": [
+        "putz",
+        "innenputz",
+        "plaster"
+      ],
+      "status": "planning"
+    },
+    {
+      "id": "light_1000",
+      "name": "Leichtbeton 1000",
+      "thermal_conductivity_w_mk": 0.49,
+      "density_kg_m3": 1000,
+      "source": "Wärmeschutzmuster · S. 7–8",
+      "aliases": [],
+      "status": "planning"
+    },
+    {
+      "id": "light_1300",
+      "name": "Leichtbeton 1300",
+      "thermal_conductivity_w_mk": 0.7,
+      "density_kg_m3": 1300,
+      "source": "Wärmeschutzmuster · S. 7–8",
+      "aliases": [],
+      "status": "planning"
+    },
+    {
+      "id": "fibre_032",
+      "name": "Faserdämmstoff 032",
+      "thermal_conductivity_w_mk": 0.032,
+      "density_kg_m3": 60,
+      "source": "Wärmeschutzmuster · S. 7–8",
+      "aliases": [],
+      "status": "planning"
+    },
+    {
+      "id": "xps_032",
+      "name": "XPS 032",
+      "thermal_conductivity_w_mk": 0.032,
+      "density_kg_m3": 25,
+      "source": "Wärmeschutzmuster · S. 7–8",
+      "aliases": [],
+      "status": "planning"
+    },
+    {
+      "id": "eps_032",
+      "name": "EPS 032",
+      "thermal_conductivity_w_mk": 0.032,
+      "density_kg_m3": 20,
+      "source": "Wärmeschutzmuster · S. 7–8",
+      "aliases": [],
+      "status": "planning"
+    }
+  ]
+}
