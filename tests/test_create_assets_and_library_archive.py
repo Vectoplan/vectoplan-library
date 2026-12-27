@@ -1181,10 +1181,12 @@ def _selected_value(html: str, name: str) -> str:
 def test_rendered_generator_uses_fresh_assets_and_one_operational_variant_state() -> None:
     app, html = _rendered_create_page()
     assert app
-    assert "/static/css/vplib/create.css?v=20260815.1" in html
-    assert "/static/js/vplib/create/create_uploads.js?v=20260815.1" in html
-    assert "/static/js/vplib/create/create_variant_drawer.js?v=20260815.1" in html
-    assert "/static/js/vplib/create/create_actions.js?v=20260815.1" in html
+    versions = set(re.findall(r'data-vp-create-script-version="([0-9]{8}[.a-zA-Z0-9_-]+)"', html))
+    assert len(versions) == 1
+    version = versions.pop()
+    assert f"/static/css/vplib/create.css?v={version}" in html
+    for script in ("uploads", "variant_drawer", "actions"):
+        assert f"/static/js/vplib/create/create_{script}.js?v={version}" in html
 
     for name in (
         "object_kind",
@@ -1220,10 +1222,10 @@ def test_rendered_generator_embeds_isolated_editor_preview() -> None:
     assert 'data-vp-preview-render-enabled="false"' in html
     assert "http://localhost:5100/editor/test-generator" in html
     assert "parentOrigin=http%3A%2F%2Flocalhost" in html
-    assert (
-        "/static/js/vplib/create/create_editor_preview_bridge.js?v=20260815.1"
-        in html
-    )
+    versions = set(re.findall(r'data-vp-create-script-version="([0-9]{8}[.a-zA-Z0-9_-]+)"', html))
+    assert len(versions) == 1
+    version = versions.pop()
+    assert f"/static/js/vplib/create/create_editor_preview_bridge.js?v={version}" in html
     assert 'data-vp-preview-mode="dev-empty"' not in html
 
 

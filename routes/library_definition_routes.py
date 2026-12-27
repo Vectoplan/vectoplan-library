@@ -41,6 +41,7 @@ from typing import Any, Callable, Dict, Mapping
 from flask import Blueprint, has_request_context, jsonify, request
 from sqlalchemy.exc import IntegrityError
 from extensions import db
+from models.building_recipes import BuildingRecipeRevision
 
 
 LIBRARY_DEFINITION_ROUTES_COMPONENT = "routes.library_definition_routes"
@@ -119,6 +120,48 @@ def project_assemblies(tenant):
         db.session.rollback()
         return jsonify(message=conflict), 409
     return jsonify(item=payload)
+
+
+@library_definition_bp.route("/recipes/<tenant>", methods=["GET", "PUT"])
+@library_definition_bp.get("/recipes/<tenant>/<recipe_id>")
+@library_definition_bp.get("/recipes/<tenant>/<recipe_id>/<version>")
+def building_recipes(tenant, recipe_id=None, version=None):
+    """The authenticated proxy supplies a tenant derived from trusted identity."""
+    from src.library.services import building_recipes as catalog
+    from werkzeug.exceptions import RequestEntityTooLarge
+
+    token = os.environ.get("VECTOPLAN_MODEL_KEY")
+    if (not token or not re.fullmatch("[a-f0-9]{64}", tenant)
+            or not hmac.compare_digest(token.encode(), request.headers.get("X-Service-API-Key", "").encode())):
+        return jsonify(message="Dienstzugriff erforderlich."), 403
+
+    if request.method == "PUT":
+        request.max_content_length = catalog.MAX_BYTES
+        try:
+            data = request.get_json(silent=True)
+        except RequestEntityTooLarge:
+            return jsonify(message="Muster größer als 8 KiB."), 413
+        except RecursionError:
+            return jsonify(message="Musterstruktur prüfen."), 400
+        if not isinstance(data, dict):
+            return jsonify(message="Muster als JSON-Objekt übergeben."), 400
+        try:
+            response = jsonify(item=catalog.publish(tenant, data))
+        except ValueError as exc:
+            return jsonify(message=str(exc)), 422
+        except catalog.Conflict:
+            return jsonify(message="Muster inzwischen geändert. Bitte neu laden."), 409
+    elif recipe_id is None:
+        response = jsonify(items=catalog.list_recipes(tenant))
+    else:
+        if version is not None and not re.fullmatch("[1-9][0-9]{0,9}", version):
+            return jsonify(message="Versionsnummer prüfen."), 400
+        rows = catalog.history(tenant, recipe_id, int(version) if version else None)
+        if not rows:
+            return jsonify(message="Muster oder Version nicht gefunden."), 404
+        response = jsonify(item=rows[0]) if version else jsonify(items=rows)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 @library_definition_bp.get("/acoustic-materials")
@@ -2391,6 +2434,11 @@ def get_library_definition_route_map_response(
                 "GET /creator-readiness",
                 "POST /cache/clear",
             ],
+            "building_recipes": [
+                "GET|PUT /recipes/<tenant>",
+                "GET /recipes/<tenant>/<recipe_id>",
+                "GET /recipes/<tenant>/<recipe_id>/<version>",
+            ],
             "catalog": [
                 "GET /current",
                 "GET /summary",
@@ -2440,6 +2488,9 @@ def _cached_library_definition_route_list() -> tuple[str, ...]:
         "GET /api/v1/vplib/definitions/health",
         "GET /api/v1/vplib/definitions/selftest",
         "GET /api/v1/vplib/definitions/creator-readiness",
+        "GET|PUT /api/v1/vplib/definitions/recipes/<tenant>",
+        "GET /api/v1/vplib/definitions/recipes/<tenant>/<recipe_id>",
+        "GET /api/v1/vplib/definitions/recipes/<tenant>/<recipe_id>/<version>",
         "GET /api/v1/vplib/definitions/current",
         "GET /api/v1/vplib/definitions/summary",
         "GET /api/v1/vplib/definitions/options",

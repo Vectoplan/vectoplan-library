@@ -41,11 +41,12 @@ def test_create_page_has_nine_step_editor_with_manufacturer_before_variables() -
     assert 'name="create_mode"' in html
     assert 'value="existing"' in html
     assert 'value="new"' in html
-    assert 'create_library_source.js?v=20260815.1' in html
-    assert 'create_manufacturer_products.js?v=20260815.1' in html
-    assert 'create_manufacturer_profile.js?v=20260815.1' in html
-    assert 'create_spatial_contract.js?v=20260815.1' in html
-    assert 'create_pricing.js?v=20260815.1' in html
+    versions = set(re.findall(r'data-vp-create-script-version="([0-9]{8}[.a-zA-Z0-9_-]+)"', html))
+    assert len(versions) == 1
+    version = versions.pop()
+    scripts = ["library_source","manufacturer_profile","spatial_contract","manufacturer_products","pricing"]
+    positions = [html.index(f"create_{name}.js?v={version}") for name in scripts]
+    assert positions == sorted(positions)
     assert 'name="spatial_contract_json"' in html
     assert 'name="connection_points_json"' in html
     assert 'name="model_scale_uniform"' in html
@@ -158,6 +159,8 @@ def test_manufacturer_registry_blueprint_exposes_master_data_routes() -> None:
 
 def test_platform_manufacturer_write_access_requires_manufacturer_role() -> None:
     policy = importlib.import_module("src.authorization.policy")
+    if importlib.util.find_spec("platform_private") is None:
+        pytest.skip("Private Rollenprüfung setzt das separate Paket platform_private voraus.")
     registry = importlib.import_module("platform_private.manufacturer_registry_service")
     organization = SimpleNamespace(owner_subject="user:brick-user", access_grants=[])
     ordinary_identity = policy.AuthorizationIdentity(

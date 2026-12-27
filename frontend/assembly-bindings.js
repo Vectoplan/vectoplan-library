@@ -9,8 +9,36 @@
   }
   const key=t=>JSON.stringify([t.role,t.family,t.width,t.bearing,t.finishMm]);
   const gamma=l=>l.weight_kn_m3??(l.density_kg_m3?l.density_kg_m3*9.81/1000:null);
-  function resolve(plan,t){
-    const a=plan.assemblyBindings?.[key(t)];
+  function wallSlot(plan,item){
+    if(item?.kind!=="wall"||!/^wall\d+$/.test(item.part))return null;
+    const level=item.level,index=Number(item.part.slice(4));
+    const floor=plan?.overrides?.find(o=>o.levels.includes(level))?.value||plan;
+    const main=floor?.walls||[],secondary=index>=main.length&&!floor?.expandedRooms;
+    const wall=secondary?floor?.roomWalls?.[index-main.length]:main[index];
+    return {level,index,wall,ordinal:level+"/"+index};
+  }
+  function wallKey(item,plan){
+    const slot=wallSlot(plan,item);
+    if(!slot)return null;
+    const id=slot.wall?.vpElement;
+    return /^[a-f0-9]{32}$/.test(id)?slot.level+"/@"+id:slot.ordinal;
+  }
+  function assignWall(plan,item,assembly){
+    const next=structuredClone(plan);
+    const slot=wallSlot(next,item);
+    if(!slot?.wall)throw Error("Wand im Grundriss nicht gefunden.");
+    next.wallBindings={...plan.wallBindings};
+    delete next.wallBindings[slot.ordinal];
+    if(assembly){
+      if(!/^[a-f0-9]{32}$/.test(slot.wall.vpElement))
+        slot.wall.vpElement=crypto.randomUUID().replaceAll("-","");
+      next.wallBindings[wallKey(item,next)]=structuredClone(assembly);
+    }else delete next.wallBindings[wallKey(item,next)];
+    return next;
+  }
+  function resolve(plan,t,item){
+    const local=wallKey(item,plan);
+    const a=(local?plan.wallBindings?.[local]:null)??plan.assemblyBindings?.[key(t)];
     if(!a||key(a)!==key(t)||!Array.isArray(a.layers)||!a.layers.length||a.layers.length>24||
        !a.layers.every(l=>l&&Number.isFinite(l.mm)&&l.mm>0)||typeof a.name!=="string"||
        !Number.isInteger(a.version)||!/^[a-f0-9]{32}$/.test(a.id))return null;
@@ -30,12 +58,13 @@
       Object.defineProperty(item,"assemblyLocal",{value:true,configurable:true});
       return;
     }
-    const match=resolve(plan,t);
+    const match=resolve(plan,t,item);
     if(!match)return;
     const {a,core,finish}=match;
     item.assembly={id:a.id,version:a.version,name:a.name};
     if(a.system){
       item.assembly.system=a.system;
+      if(a.productRevision)item.assembly.productRevision=a.productRevision;
       if(a.designRevision)item.assembly.designRevision=a.designRevision;
     }
     item.thermalLayers=core;
@@ -58,5 +87,5 @@
     });
     return {...t,name:recipe.name+" · "+t.finishMm+" mm",layers,source:recipe.source,floating:true};
   }
-  globalThis.VPAssemblies={roles,type,key,resolve,bind,gamma,floorProposal};
+  globalThis.VPAssemblies={roles,type,key,wallKey,assignWall,resolve,bind,gamma,floorProposal};
 })();

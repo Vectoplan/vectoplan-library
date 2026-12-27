@@ -122,6 +122,21 @@
     </template>
   </section>
 
+  <details data-vp-delivery>
+    <summary>Artikellieferung prüfen und importieren</summary>
+    <p>Trage oben die Organisations-ID ein. Die aktuelle Familie und dieser Hersteller gelten für die gesamte Lieferung. Pro Eintrag werden Artikelnummer, Produktname und Vertriebsstandort benötigt. Preise gehören ins Firmenpreisbuch.</p>
+    <label class="vp-create-field">
+      <span class="vp-create-field__label">Lieferung als JSON · bis 500 Artikel</span>
+      <textarea class="vp-create-input" rows="8" spellcheck="false" data-delivery-input></textarea>
+    </label>
+    <button class="vp-create-button" type="button" data-delivery-sample>Beispiel einsetzen</button>
+    <button class="vp-create-button" type="button" data-delivery-action="preview">Vorschau</button>
+    <button class="vp-create-button vp-create-button--primary" type="button" data-delivery-action="apply" hidden>Als Entwürfe speichern</button>
+    <button class="vp-create-button" type="button" data-delivery-action="withdraw" hidden>Eigene Lieferung zurücknehmen</button>
+    <p role="status" data-delivery-status></p>
+    <ol data-delivery-list></ol>
+  </details>
+
   <footer class="vp-create-manufacturer-product__footer">
     <p data-vp-manufacturer-product-status role="status" aria-live="polite">
       Bei einer bestehenden Familie wird die Produktvariante unabhängig vom VPLIB-Paket gespeichert.

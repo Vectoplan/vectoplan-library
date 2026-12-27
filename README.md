@@ -714,6 +714,27 @@ Dort werden perspektivisch gespeichert:
 
 ---
 
+## Zentrale Gebäudemuster
+
+Die Library liefert 20 Standardmuster aus zehn Gebäudefamilien. Eigene Entwürfe werden pro Mandant als Folge unveränderlicher Versionen in `building_recipe_revisions` gespeichert. Der Dienst verarbeitet nur Musterparameter im Format `vectoplan-recipe/1`. Koordinaten, Grundstückskonturen, Projektkennungen und Bauteilnetze gehören ins Projekt. Die erzeugte Geometrie hängt vom Baufeld ab. Die Prüfung von Stegbreiten und nutzbaren Sitzreihen findet deshalb erst bei der Anwendung des Musters statt.
+
+Für Einzelhäuser (`house`) und Wohnanlagen (`complex`) stehen Standard (`standard`) und Kompakt (`alternate`) bereit. Im Rezept sind ausschließlich `kind`, `pattern`, `stage` mit dem Wert `technical`, `count` von 1 bis 30 und `params` mit dem Wahrheitswert `automatic` für die automatische Geschosswahl vorgesehen. Die Vorgaben sind zwei beziehungsweise vier Geschosse bei deaktivierter Automatik. Geschosshöhe, Raster und Materialien stammen aus dem Projekt.
+
+Der berechtigte Server bestimmt den Mandanten aus der bestätigten Identität und übergibt den 64-stelligen Hexwert im Pfad. Der Dienst prüft den internen Header `X-Service-API-Key` gegen `VECTOPLAN_MODEL_KEY`. Die Browseroberfläche verwendet den eigenen Proxy. Es gibt keinen direkten Browserzugang mit Dienstschlüssel.
+
+| Methode | Pfad unter `/api/v1/vplib/definitions/recipes/<tenant>` | Ergebnis |
+|---|---|---|
+| GET | Basispfad | Jeweils aktuelle eigene Versionen und die Standards in `items` |
+| GET | `/<id>` | Versionsgeschichte, neueste zuerst |
+| GET | `/<id>/<version>` | Genau der angeforderte Stand in `item` |
+| PUT | Basispfad | Neues Muster aus `format`, `name`, `recipe`. Für eine Folgeversion zusätzlich `id` und die aktuelle `version` übergeben. |
+
+Ein überholter Stand führt zu HTTP 409. Bei einem Konflikt den aktuellen Stand laden und die Unterschiede prüfen. Für eine Kopie die Kennung und Versionsnummer weglassen. Standards sind schreibgeschützt. Jedes PUT umfasst höchstens 8 KiB. Die Muster speichern lineare Maße in Millimetern und Drehungen in Grad. Einzelne Hof- und Sektoränderungen liegen in `params.courtEdits` beziehungsweise `params.sectorEdits`, jeweils mit Nummern ab 1. Bei der Übernahme in die CAD-Szene bleiben ältere Projektstände unabhängig von späteren Bibliotheksänderungen.
+
+Die additive Alembic-Migration `f1b5b6221d8a` folgt auf `75b1e4d905fc`. Der bestehende Library-Entrypoint führt den aktivierten Datenbankabgleich aus. Zum isolierten Prüfen dient `python -m pytest tests/test_building_recipes.py`.
+
+---
+
 ## Verhältnis zur Creative Library
 
 Die Creative Library im Frontend soll nicht direkt aus `/src` lesen.

@@ -48,7 +48,7 @@ def test_assembly_pins_system_and_rejects_mismatched_cad(system):
     with pytest.raises(ValueError):
         resolve(dict(row, width=row["width"]+1))
     with pytest.raises(ValueError):
-        resolve(dict(row, rw=system["rw_db"]))
+        resolve(dict(row, rw=system["rw_db"] or 42))
     junctions=DESIGN["junctions"]
     if system["id"] in junctions["systems"]:
         spec=junctions["systems"][system["id"]]

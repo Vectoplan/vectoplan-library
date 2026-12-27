@@ -5,6 +5,20 @@ from flask import Flask
 from routes.work_catalog import variants, work_catalog
 
 
+def test_facade_work_suggestions_have_units_and_no_prices():
+    from routes.work_catalog import derived_works
+
+    facade = {w["role"]: w for w in derived_works() if w["role"].startswith("facade_")}
+    assert len(facade) == 32
+    for role, work in facade.items():
+        linear = role in ("facade_mullion", "facade_transom", "facade_edge", "facade_girt", "facade_guard")
+        assert work["lvTarget"] == "19"
+        assert work["measure"] == ("length" if linear else "area")
+        line, = work["lines"]
+        assert line["unit"] == ("m" if linear else "m²")
+        assert not float(line.get("unit_cost") or 0)
+
+
 def test_private_revisions_and_validation(monkeypatch):
     app = Flask(__name__)
     app.config.update(SQLALCHEMY_DATABASE_URI="sqlite://", TESTING=True)
