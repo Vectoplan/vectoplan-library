@@ -25,7 +25,8 @@ def acoustic_catalog():
         key = system["id"].casefold()
         if (not key or key in seen or not system["source"] or not system["edition"]
                 or not system["conditions"] or system["family"] not in data["families"] or not system["rdk"]
-                or not 1 <= system["width_mm"] <= 10000 or not 1 <= system["rw_db"] <= 140
+                or not 1 <= system["width_mm"] <= 10000 or not (system["rw_db"] is None and system.get("acousticStatus") == "missing"
+                or type(system["rw_db"]) in (float, int) and 1 <= system["rw_db"] <= 140)
                 or not 0 < system.get("weight_kn_m3", 1) <= 200
                 or not 0 < system.get("thermal_conductivity_w_mk", 1) <= 500):
             raise ValueError("Akustischen Aufbau und Produktbeleg prüfen.")

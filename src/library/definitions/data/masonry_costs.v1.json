@@ -1,0 +1,34 @@
+{
+  "edition": "2026-12-22.1",
+  "date": "2026-12-22",
+  "assumptions": {"hour":52,"wastePercent":3,"equipmentHours":0.08,"equipmentRate":28,"concreteM3":155,"mortarM3":195},
+  "manufacturers": {"schlagmann":"Schlagmann Poroton", "erbersdobler":"Erbersdobler Ziegel"},
+  "sources": {
+    "s9": "https://shop.schlagmann.de/schlagmannDE/de/EUR/POROTON%C2%AE-Au%C3%9Fenwandziegel/Perlitgef%C3%BCllte-POROTON%C2%AE-Planziegel-f%C3%BCr-Objektbau/POROTON%C2%AE-S9%C2%AE/c/AW_OB_S9",
+    "spz": "https://shop.schlagmann.de/schlagmannDE/de/EUR/POROTON%C2%AE-Schallschutzziegel/POROTON%C2%AE-S-Pz%C2%AE/c/SSZ_PZ",
+    "t8": "https://shop.schlagmann.de/schlagmannDE/de/EUR/POROTON%C2%AE-Au%C3%9Fenwandziegel/Perlitgef%C3%BCllte-POROTON%C2%AE-Planziegel-f%C3%BCr-EFH-RH-DH/POROTON%C2%AE-T8%C2%AE/c/AW_EFH_T8",
+    "t12": "https://shop.schlagmann.de/schlagmannDE/de/EUR/POROTON%C2%AE-Innenwandziegel/POROTON%C2%AE-Planziegel-T1%2C2/c/IW_T12",
+    "t08": "https://shop.schlagmann.de/schlagmannDE/de/EUR/POROTON%C2%AE-Innenwandziegel/POROTON%C2%AE-Planziegel-T0%2C8/c/IW_T08"
+  },
+  "systems": {
+    "schlagmann_s9_365": {"maker":"schlagmann","method":"V.Plus","pieces":16,"workHours":[0.4,0.8],"price1000":8405,"source":"s9"},
+    "schlagmann_s9_425": {"maker":"schlagmann","method":"V.Plus","pieces":16,"workHours":[0.4,0.9],"price1000":9783,"source":"s9"},
+    "schlagmann_s9_dryfix_365": {"maker":"schlagmann","method":"Dryfix","pieces":16,"workHours":[0.35,0.75],"price1000":8573,"source":"s9"},
+    "schlagmann_s9_dryfix_425": {"maker":"schlagmann","method":"Dryfix","pieces":16,"workHours":[0.35,0.8],"price1000":9979,"source":"s9"},
+    "schlagmann_spz_175": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.5,0.6],"price1000":5630,"source":"spz","fillLitres":80},
+    "schlagmann_spz_240": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.55,0.65],"price1000":6419,"source":"spz","fillLitres":120},
+    "schlagmann_spz_300": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.6,0.7],"price1000":8148,"source":"spz","fillLitres":140},
+    "schlagmann_pzi_115_m5": {"maker":"schlagmann","method":"M5","pieces":8,"workHours":[0.5,0.6],"assumedEach":6.65,"fillLitres":82},
+    "schlagmann_t12_115": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.3,0.4],"price1000":5408,"source":"t12"},
+    "schlagmann_t8_365": {"maker":"schlagmann","method":"V.Plus","pieces":16,"workHours":[0.4,0.8],"price1000":7381,"source":"t8","sample":"06.010"},
+    "schlagmann_t8_300": {"maker":"schlagmann","method":"V.Plus","pieces":16,"workHours":[0.4,0.7],"price1000":6552,"source":"t8","sample":"06.020"},
+    "schlagmann_t8_425": {"maker":"schlagmann","method":"V.Plus","pieces":16,"workHours":[0.4,0.9],"price1000":8870,"source":"t8"},
+    "schlagmann_t08_240": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.4,0.5],"price1000":6606,"source":"t08","sample":"06.030"},
+    "schlagmann_t08_115": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.3,0.4],"price1000":3613,"source":"t08","sample":"06.040"},
+    "schlagmann_t08_175": {"maker":"schlagmann","method":"Dünnbettmörtel","pieces":10.7,"workHours":[0.3,0.5],"price1000":5165,"source":"t08"},
+    "erbersdobler_hlz_105": {"maker":"erbersdobler","method":"NM IIa","pieces":50,"workHours":[0.66,0.66],"assumedEach":1.12,"mortarPerM3":0.25,"pack":434},
+    "erbersdobler_hlz_110": {"maker":"erbersdobler","method":"NM IIa","pieces":32,"workHours":[0.58,0.58],"assumedEach":1.48,"mortarPerM3":0.184,"pack":272},
+    "erbersdobler_hlz_112": {"maker":"erbersdobler","method":"NM IIa","pieces":32,"workHours":[0.58,0.58],"assumedEach":1.6,"mortarPerM3":0.184,"pack":272},
+    "erbersdobler_hlz_114": {"maker":"erbersdobler","method":"NM IIa","pieces":50,"workHours":[0.66,0.66],"assumedEach":1.65,"mortarPerM3":0.38,"pack":291}
+  }
+}

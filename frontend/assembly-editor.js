@@ -35,9 +35,10 @@
       const id=JSON.parse(e.id)[0];
       if(ref&&id!==ref)continue;
       const k=key(t);
-      if(!map.has(k))map.set(k,{t,refs:new Set(),current:new Map(),count:0,local:0});
+      if(!map.has(k))map.set(k,{t,refs:new Set(),current:new Map(),members:[],count:0,local:0});
       const g=map.get(k);
       if(e.assemblyLocal){g.local++;continue;}
+      g.members.push(e);
       g.refs.add(id);g.count++;
       const a=e.assembly;
       g.current.set(a?a.id+":"+a.version:"",a);
@@ -59,7 +60,7 @@
     const header=el("header"),brand=el("div"),main=el("div","va-main"),side=el("aside"),body=el("div","va-body"),
       footer=el("footer"),notice=el("div","va-notice"),buttons=el("div","va-buttons");
     notice.setAttribute("role","status");
-    let ref="",list=groups(elements,ref),group,draft,dirty=false,saving=false,preview,save,apply,unlink;
+    let singleId="",ref="",list=groups(elements,ref),group,draft,dirty=false,saving=false,preview,save,apply,unlink;
     const discard=()=>!saving&&(!dirty||confirm("Ungespeicherte Eingaben verwerfen?"));
     const close=()=>{if(discard())dialog.close();};
     const quit=button("×",close,"va-close");quit.setAttribute("aria-label","Editor schließen");
@@ -72,6 +73,7 @@
       notice.textContent=message;notice.classList.toggle("va-error",error);
     }
     function choose(g,requested){
+      if(group!==g)singleId="";
       group=g;
       const t=g.t,active=g.current.size===1?[...g.current.values()][0]:null;
       const selected=requested===undefined?items.find(a=>a.id===active?.id):requested;
@@ -122,9 +124,9 @@
     function assign(a){
       return run(async()=>{
         if(dirty||(!a&&!group.current.size))return;
-        if(group.current.size>1&&!confirm("Verschiedene Zuordnungen in "+group.refs.size+" Gebäuden gemeinsam ändern?"))return;
+        if(!singleId&&group.current.size>1&&!confirm("Verschiedene Zuordnungen in "+group.refs.size+" Gebäuden gemeinsam ändern?"))return;
         status("Überträgt in CAD …");
-        await host.applyAssembly(model,group.t,[...group.refs],a);
+        await host.applyAssembly(model,group.t,singleId?[JSON.parse(singleId)[0]]:[...group.refs],a,singleId||null);
         dialog.close();
       });
     }
@@ -149,7 +151,7 @@
       stat("Widerstand der Schichten",r?fmt(r)+" m²K/W":"λ offen");
       stat("Eigenlast der Schichten",g?fmt(g)+" kN/m²":"Wichte offen");
       const product=systems.get(draft.system);
-      if(product)stat("Direktschall · Rw",fmt(product.rw_db)+" dB");
+      if(product)stat("Direktschall · Rw",(product.rw_db==null?"offen":fmt(product.rw_db)+" dB"));
       else if(draft.rw>0)stat("Direktschall · Rw",fmt(draft.rw)+" dB");
       preview.append(section,info);
       if(finish.length){
@@ -169,10 +171,27 @@
         if(missing.length)preview.append(el("small","va-gap","Bodenaufbau offen · "+missing.join(" · ")));
       }
       if(!fit)preview.append(el("small","va-error","Schichtdicken an die CAD-Maße anpassen."));
-      const bound=group.current.size===1&&group.current.has(draft.id+":"+draft.version);
+      const affected=group.members.filter(e=>!singleId||e.id===singleId);
+      const bound=affected.length>0&&affected.every(e=>e.assembly?.id===draft.id&&e.assembly?.version===draft.version);
+      if(product){
+        const changed=affected.filter(e=>e.assembly?.system!==draft.system||
+          (draft.productRevision&&e.assembly?.productRevision!==draft.productRevision));
+        const detail=el("small","va-gap");
+        const names=[...new Set(changed.map(e=>e.assembly?.name||"ohne Aufbau"))];
+        if(changed.length)detail.append(el("div","",changed.length+" Wandzuordnung(en) · "+
+          names.slice(0,3).join(", ")+(names.length>3?" …":"")+" → "+product.name));
+        const flags=["Statik · "+(product.nonBearing?"nichttragend":design?.masonry?.[product.id]?"Druckwerte hinterlegt":"offen"),
+          "Energie · "+(core[0]?.thermal_conductivity_w_mk?"λ hinterlegt":"λ offen"),
+          "Schall · "+(product.rw_db==null?"Direktwert fehlt":"Anschlüsse gesondert prüfen"),
+          "LV · nach dem Speichern Mengen und Preisstand vergleichen"];
+        detail.append(el("div","",flags.join(" | ")));
+        if(!dirty&&draft.productRevision)detail.append(el("div","","Produktstand "+draft.productRevision));
+        if(product.edition)detail.append(el("div","","Beleg "+product.edition));
+        preview.append(detail);
+      }
       save.disabled=!fit||!dirty||!edit||!draft.name.trim();
       apply.disabled=!edit||dirty||!draft.id||!group.count||bound;
-      unlink.disabled=dirty||!edit;
+      unlink.disabled=dirty||!edit||!affected.some(e=>e.assembly);
     }
 
     function render(){
@@ -195,6 +214,17 @@
         delete draft.id;delete draft.version;draft.name=(draft.name.slice(0,60)+" · Variante");change(true);
       }));
       body.append(title,chooseRow);
+      if(t.bearing!=null&&group.members.length){
+        const scope=select("Wandauswahl",[["","Gesamter Typ · "+group.count+" Wände"],...group.members.map(e=>[
+          e.id,"Gebäude "+(buildings.indexOf(JSON.parse(e.id)[0])+1)+" · "+e.floor+" · "+e.name+
+            (e.assembly?" · "+e.assembly.name:"")])],singleId,id=>{
+          if(!discard()){scope.value=singleId;return;}
+          singleId=id;
+          const active=group.members.find(e=>e.id===id)?.assembly;
+          choose(group,id?(items.find(a=>a.id===active?.id)||null):undefined);
+        });
+        body.append(field(singleId?"Einzelwand · Lösen stellt den Typ wieder her":"Zuordnung im CAD",scope));
+      }
       const form=el("fieldset");
       form.disabled=!edit;
       const head=el("div","va-head");
@@ -205,6 +235,10 @@
           if(rows.length>1&&!confirm("Schichten durch das Wandsystem ersetzen?")){system.value=draft.system||"";return;}
           const p=systems.get(id);
           draft.system=id;
+          delete draft.product;
+          delete draft.productRevision;
+          delete draft.productUid;
+          delete draft.designRevision;
           delete draft.junctionValues;
           delete draft.junctionRevision;
           delete draft.rw;
@@ -236,7 +270,7 @@
       }
       if(product){
         const note=el("div","va-product");
-        note.append(el("strong","","RDK "+product.rdk+" · Rw "+fmt(product.rw_db)+" dB"),el("span","",product.conditions));
+        note.append(el("strong","","RDK "+product.rdk+" · Rw "+(product.rw_db==null?"offen":fmt(product.rw_db)+" dB")),el("span","",product.conditions));
         const ref=design?.masonry?.[product.id];
         if(ref)note.append(el("span","","Festigkeitsklasse "+ref.strengthClass+" · fₖ "+fmt(ref.fk)+
           " N/mm² · Wichte "+fmt(product.weight_kn_m3)+" kN/m³"+(product.family==="spz"?" · ohne Traganteil des Füllbetons":"")));

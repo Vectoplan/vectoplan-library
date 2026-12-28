@@ -108,6 +108,7 @@ _RELATIVE_MODEL_MODULES: Final[dict[str, str]] = {
     "creative_library": ".creative_library",
     "manufacturer_registry": ".manufacturer_registry",
     "library_definitions": ".library_definitions",
+    "building_recipes": ".building_recipes",
     "library_files": ".library_files",
     "library_taxonomy": ".library_taxonomy",
     "creative_library_user": ".creative_library_user",
@@ -310,6 +311,7 @@ _SYMBOL_TO_MODULE: Final[dict[str, str]] = {
     "LibraryDefinitionValueType": "library_definitions",
     "LibraryDefinitionDataset": "library_definitions",
     "LibraryDefinitionSeedRun": "library_definitions",
+    "BuildingRecipeRevision": "building_recipes",
     "LibraryDefinitionVariable": "library_definitions",
     "LibraryDefinitionUnit": "library_definitions",
     "LibraryDefinitionMaterial": "library_definitions",
@@ -1179,6 +1181,7 @@ __all__ = [
 
     # Module aliases
     "assets",
+    "building_recipes",
     "collection",
     "collections",
     "creative",

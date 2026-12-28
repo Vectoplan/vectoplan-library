@@ -312,6 +312,78 @@
     });
   }
 
+  function deliveries() {
+    const box = state.root.querySelector("[data-vp-delivery]");
+    if (!box) return;
+    const input=box.querySelector("[data-delivery-input]");
+    const report=box.querySelector("[data-delivery-status]");
+    const list=box.querySelector("[data-delivery-list]");
+    const apply=box.querySelector('[data-delivery-action="apply"]');
+    const withdraw=box.querySelector('[data-delivery-action="withdraw"]');
+    let batch="",sequence=0;
+    function clear(){
+      sequence++;
+      batch="";
+      apply.hidden=withdraw.hidden=true;
+      report.textContent="";
+      list.replaceChildren();
+    }
+    input.oninput=clear;
+    field("manufacturer_org_id").addEventListener("input",clear);
+    document.addEventListener("vectoplan:create:library-source-selected",clear);
+    box.querySelector("[data-delivery-sample]").onclick=()=>{
+      if(input.value.trim()&&!confirm("Eingefügte Lieferung durch ein Beispiel ersetzen?"))return;
+      clear();
+      input.value=JSON.stringify({source:"Testdatenblatt · Seite 1",date:new Date().toISOString().slice(0,10),
+        items:[{sku:"TEST-115",product_name:"Beispielstein",properties:{width_mm:115},
+          locations:[{name:"Beispielwerk",radius_km:50}]}]},null,2);
+    };
+    for(const button of box.querySelectorAll("[data-delivery-action]")){
+      button.onclick=async()=>{
+        const action=button.dataset.deliveryAction;
+        if(state.pending)return;
+        if(!state.canCreate||!state.sourceRef||!value("manufacturer_org_id")){
+          report.textContent="Familie, Berechtigung und Organisations-ID prüfen.";return;
+        }
+        if(action==="preview")clear();
+        else if(!batch||!confirm(action==="apply"?"Geprüfte neue Artikel als Entwürfe speichern?":
+          "Eigene unveränderte Entwürfe dieser Lieferung deaktivieren?"))return;
+        const ticket=++sequence;
+        state.pending=true;updateButton();
+        try{
+          const data=JSON.parse(input.value);
+          if(!Array.isArray(data?.items)||!data.items.length||data.items.length>500)throw Error("1 bis 500 Artikel erforderlich.");
+          if((data.family_ref&&data.family_ref!==state.sourceRef)||
+             (data.manufacturer_org_id&&data.manufacturer_org_id!==value("manufacturer_org_id")))
+            throw Error("Organisation oder Familie der Lieferung weicht von der Auswahl ab.");
+          const payload={family_ref:state.sourceRef,manufacturer_org_id:value("manufacturer_org_id"),
+            source:data.source,date:data.date,items:data.items,action,batch};
+          const res=await fetch(state.root.dataset.vpManufacturerProductsUrl+"/import",{
+            method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(payload)});
+          const result=await res.json();
+          if(ticket!==sequence)return;
+          if(!res.ok||!result.ok)throw Error(result.message||"Lieferstand hat sich geändert. Vorschau wiederholen.");
+          batch=result.batch;
+          list.replaceChildren();
+          const titles={new:"Neu",same:"Unverändert",conflict:"Konflikt",withdrawn:"Zurückgenommen"};
+          for(const row of result.items){
+            const entry=document.createElement("li");
+            entry.textContent=[row.sku,action==="apply"&&row.status==="new"?"Entwurf":titles[row.status],
+              ...row.fields,row.oldSource,row.oldDate].filter(Boolean).join(" · ");
+            list.append(entry);
+          }
+          const hasNew=result.items.some(row=>row.status==="new");
+          apply.hidden=result.conflicts||action!=="preview"||!hasNew;
+          withdraw.hidden=result.conflicts||action==="withdraw"||(action==="preview"&&hasNew);
+          report.textContent=[result.source,result.date,result.conflicts?"Konflikte vor dem Import klären":
+            action==="preview"?result.items.length+" Artikel geprüft":result.saved+" Artikel geändert"].join(" · ");
+        }catch(error){if(ticket===sequence)report.textContent=error.message;}
+        finally{state.pending=false;updateButton();}
+      };
+    }
+  }
+
   function initialize() {
     state.root = document.querySelector(ROOT_SELECTOR);
     if (!state.root || state.root.getAttribute("data-vp-manufacturer-product-ready") === "true") {
@@ -319,6 +391,7 @@
     }
     state.form = state.root.closest("form") || document.querySelector("[data-vp-create-form]");
     bind();
+    deliveries();
     addLocation({ country_code: "DE", radius_km: 100, channel: "factory" });
     refreshBaseVariants();
     updateSourceState();

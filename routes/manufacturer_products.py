@@ -216,7 +216,11 @@ def list_manufacturers():
                 ManufacturerOrganization.organization_key.ilike(pattern),
             )
         )
-    items = query.order_by(ManufacturerOrganization.name.asc()).limit(250).all()
+    offset = request.args.get("offset", default=0, type=int)
+    if not 0 <= offset <= 2147483396:
+        return _error("Startposition prüfen.", code="invalid_offset", status=400)
+    page = query.order_by(ManufacturerOrganization.name, ManufacturerOrganization.uid).offset(offset).limit(251).all()
+    items = page[:250]
     visible = [
         item
         for item in items
@@ -231,6 +235,8 @@ def list_manufacturers():
         {
             "ok": True,
             "count": len(visible),
+            "more": len(page)>250,
+            "nextOffset": offset+250 if len(page)>250 else None,
             "items": [
                 _manufacturer_payload(item, family=family, include_access=is_admin)
                 for item in visible
@@ -461,8 +467,153 @@ def list_products():
         limit = min(max(int(request.args.get("limit", 100)), 1), 500)
     except (TypeError, ValueError):
         return _error("limit muss eine ganze Zahl sein.", code="invalid_limit", status=400)
-    items = query.order_by(CreativeLibraryProductVariant.updated_at.desc()).limit(limit).all()
-    return _response({"ok": True, "count": len(items), "items": [item.to_dict() for item in items]})
+    from sqlalchemy.orm import selectinload
+    offset = request.args.get("offset", default=0, type=int)
+    if not 0 <= offset <= 2147483146:
+        return _error("Startposition prüfen.", code="invalid_offset", status=400)
+    model = CreativeLibraryProductVariant
+    term = (request.args.get("q") or "").strip()[:100]
+    if term:
+        query = query.filter(or_(*(field.icontains(term, autoescape=True) for field in
+                                    (model.sku, model.brand, model.product_name, model.gtin))))
+    page = query.options(selectinload(model.locations)).order_by(model.updated_at.desc(), model.uid).offset(
+        offset).limit(limit+1).all()
+    return _response({"ok": True, "count": min(limit, len(page)), "more": len(page)>limit,
+                      "nextOffset": offset+limit if len(page)>limit else None,
+                      "items": [item.to_dict() for item in page[:limit]]})
+
+
+@manufacturer_products_bp.post("/import")
+def import_products():
+    """Stage an entire manufacturer delivery as drafts, atomically. No price data."""
+    from datetime import date
+    from hashlib import sha256
+    from sqlalchemy.orm import selectinload
+
+    def digest(value):
+        return sha256(json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                                 separators=(",", ":")).encode()).hexdigest()
+
+    def details(product):
+        fields = ("sku", "product_name", "brand", "gtin", "description", "product_url",
+                  "properties_json", "base_variant_id")
+        return {**{k: getattr(product, k) for k in fields},
+                "locations": [{k: getattr(loc, k) for k in ("name", "channel", "address", "postal_code",
+                    "city", "country_code", "latitude", "longitude", "radius_km")}
+                    for loc in product.locations]}
+
+    if not request.content_length or request.content_length > 3_000_000:
+        return _error("Lieferung zu groß oder leer.", code="invalid_size", status=413)
+    data = _payload()
+    action = data.get("action", "preview")
+    rows = data.get("items")
+    if action not in ("preview", "apply", "withdraw") or not isinstance(rows, list) or not 1 <= len(rows) <= 500:
+        return _error("Aktion und 1 bis 500 Artikel erforderlich.", code="invalid_import", status=400)
+    family = _resolve_family(data.get("family_ref"))
+    org = _resolve_manufacturer(data.get("manufacturer_org_id"))
+    if not family or not org or not org.active:
+        return _error("Aktive Organisation und Familie erforderlich.", code="unknown_catalog", status=404)
+    auth = get_authorization_service()
+    actor = auth.identity()
+    if not manufacturer_registry_service.can_manage(org, actor, open_source=_open_source_mode(auth)):
+        return _error("Herstellerzugriff fehlt.", code="manufacturer_access", status=403)
+    decision = auth.decide(LibraryPermission.PRODUCT_VARIANT_READ, family=family)
+    if not decision.allowed:
+        return _deny(decision)
+    try:
+        source = data["source"]
+        if not isinstance(source, str) or not source.strip() or len(source) > 1024:
+            raise ValueError("Dokument mit Fundstelle erforderlich")
+        edition = date.fromisoformat(data["date"]).isoformat()
+        deliveries = {}
+        for row in rows:
+            if not isinstance(row, dict) or set(row) - {"sku", "product_name", "brand", "gtin", "description",
+                    "product_url", "base_variant_id", "properties", "locations"}:
+                raise ValueError("Unzulässiges Feld im Artikel")
+            payload = dict(row, manufacturer_org_id=org.uid, status="draft", family_ref=family.vplib_uid)
+            decision = auth.decide(LibraryPermission.PRODUCT_VARIANT_CREATE, family=family, context=payload)
+            if not decision.allowed:
+                return _deny(decision)
+            sku = row["sku"].strip()
+            if not sku or sku.casefold() in deliveries:
+                raise ValueError("Doppelte oder fehlende Artikelnummer")
+            if not isinstance(row.get("properties", {}), dict):
+                raise ValueError("Eigenschaften als Objekt angeben")
+            if not isinstance(row["locations"], list) or not 1 <= len(row["locations"]) <= 50:
+                raise ValueError("Je Artikel 1 bis 50 Vertriebsstandorte angeben")
+            variant = _resolve_base_variant(family, row.get("base_variant_id"))
+            if row.get("base_variant_id") and not variant:
+                raise ValueError("Unbekannte Basisvariante")
+            product = CreativeLibraryProductVariant.create_from_payload(
+                family=family, payload=payload, submitted_by_subject=actor.subject, base_variant=variant)
+            for i, loc in enumerate(row["locations"]):
+                if not isinstance(loc, dict) or set(loc) - {"name","channel","address","postal_code","city",
+                        "country_code","latitude","longitude","radius_km"}:
+                    raise ValueError("Vertriebsstandort prüfen")
+                CreativeLibraryProductAvailability.create_from_payload(product_variant=product,
+                                                                         payload=loc, sort_order=i)
+            product.metadata_json = {"delivery": dict(source=source, date=edition, signature=digest(details(product)))}
+            deliveries[sku.casefold()] = product
+        batch = digest([family.id, org.uid, source, edition, sorted(
+            (k, p.metadata_json["delivery"]["signature"]) for k,p in deliveries.items())])
+        if action != "preview" and data.get("batch") != batch:
+            return _error("Vorschau wiederholen.", code="preview_required", status=409)
+        model = CreativeLibraryProductVariant
+        query = model.query.filter_by(family_db_id=family.id, manufacturer_org_id=org.uid).filter(
+            db.func.lower(model.sku).in_([p.sku.lower() for p in deliveries.values()]))
+        if action != "preview":
+            query = query.with_for_update()
+        existing = {}
+        for item in query.options(selectinload(model.locations)).all():
+            if item.sku.casefold() in existing:
+                raise ValueError("Mehrdeutige Artikelnummer im Bestand")
+            existing[item.sku.casefold()] = item
+        changes, pending, conflicts = [], [], False
+        for key, new in deliveries.items():
+            previous = existing.get(key)
+            new.metadata_json["delivery"]["batch"] = batch
+            status, old, changed = "new", {}, []
+            if previous:
+                old = (previous.metadata_json or {}).get("delivery") or {}
+                before, after = details(previous), details(new)
+                changed = [k for k in after if before[k] != after[k]]
+                status = ("same" if not changed and isinstance(old, dict) and old.get("source")==source
+                          and old.get("date")==edition and previous.active else "conflict")
+            if action == "withdraw":
+                if (previous and previous.status=="draft" and isinstance(old, dict) and old.get("batch")==batch
+                        and not changed and old.get("signature")==digest(details(previous))
+                        and previous.submitted_by_subject==actor.subject):
+                    decision = auth.decide(LibraryPermission.PRODUCT_VARIANT_EDIT, family=family,
+                                           resource=previous, context=data)
+                    if not decision.allowed:
+                        return _deny(decision)
+                    status = "withdrawn"
+                    pending.append(previous)
+                elif status != "same" or old.get("batch") == batch:
+                    status = "conflict"
+            elif status=="new":
+                pending.append(new)
+            conflicts |= status=="conflict"
+            changes.append(dict(sku=new.sku, status=status, fields=changed,
+                                oldSource=old.get("source") if isinstance(old, dict) else None,
+                                oldDate=old.get("date") if isinstance(old, dict) else None))
+        result = dict(batch=batch, items=changes, source=source, date=edition, conflicts=conflicts, saved=0)
+        if action=="preview" or conflicts:
+            db.session.rollback()
+            return _response(dict(ok=action=="preview", **result), 200 if action=="preview" else 409)
+        for product in pending:
+            if action=="withdraw":
+                product.active = product.visible = False
+            else:
+                db.session.add(product)
+        db.session.commit()
+        return _response(dict(ok=True, **dict(result, saved=len(pending))))
+    except IntegrityError:
+        db.session.rollback()
+        return _error("Katalog wurde zwischenzeitlich geändert.", code="import_conflict", status=409)
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError) as exc:
+        db.session.rollback()
+        return _error(str(exc), code="invalid_delivery", status=422)
 
 
 @manufacturer_products_bp.post("")
@@ -499,6 +650,14 @@ def create_product():
             submitted_by_subject=identity.subject,
             base_variant=base_variant,
         )
+        if product.status.lower() in {"approved", "published"}:
+            approve = service.decide(LibraryPermission.PRODUCT_VARIANT_APPROVE, family=family, resource=product)
+            if not approve.allowed:
+                db.session.rollback()
+                return _deny(approve)
+            product.status = product.status.lower()
+            product.approved_by_subject = identity.subject
+            product.approved_at = utc_now()
         db.session.add(product)
         for index, location_payload in enumerate(locations):
             if not isinstance(location_payload, Mapping):
@@ -557,6 +716,13 @@ def update_product(product_ref: str):
         return _deny(decision)
 
     try:
+        # A previous approval only covers the original specification.
+        if (product.status in {"published", "approved"} and
+                any(k in data for k in ("brand", "product_name", "sku", "gtin", "description",
+                                        "product_url", "base_variant_id", "properties", "metadata", "locations"))):
+            product.status = "draft"
+            product.approved_by_subject = None
+            product.approved_at = None
         for attribute, key, maximum in (
             ("brand", "brand", 255),
             ("product_name", "product_name", 255),
@@ -580,6 +746,7 @@ def update_product(product_ref: str):
             if requested_status in {"approved", "published"}:
                 approve = service.decide(LibraryPermission.PRODUCT_VARIANT_APPROVE, family=product.family, resource=product)
                 if not approve.allowed:
+                    db.session.rollback()
                     return _deny(approve)
                 product.approved_by_subject = service.identity().subject
                 product.approved_at = utc_now()

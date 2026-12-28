@@ -1,4 +1,5 @@
 """Resolve catalog references at save time. All dimensions in mm, SI material properties."""
+import hashlib
 import json
 from pathlib import Path
 from .acoustic_materials import acoustic_catalog
@@ -42,6 +43,12 @@ def junction_values(data, system, role):
         result[key] = dict(Ff=row["Ff"], corner=row["corner"], applicable=True,
                            source=string(row, "source", 300), conditions=string(row, "conditions", 300))
     return result
+
+
+def product_revision(row):
+    # Price edits and changes to other systems must not invalidate signed-off inputs.
+    data = [row, DESIGN["masonry"].get(row["id"])]
+    return hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()[:24]
 
 
 def resolve(data):
@@ -121,7 +128,10 @@ def resolve(data):
                 or len(core) != 1 or core[0]["material"]):
             raise ValueError("Wandsystem passt nicht zu CAD-Typ, Tragfunktion oder Schichtaufbau.")
         core[0]["name"] = row["name"]
-        result.update(system=system, product=row)
+        result.update(system=system, product=row, productRevision=product_revision(row),
+                      productUid="vplib:" + system)
+        if "rw" in data and data["rw"] is not None:
+            raise ValueError("Direktwert ist an das Wandsystem gebunden.")
         if system in DESIGN["masonry"]:
             result["designRevision"] = DESIGN["revision"]
     details = junction_values(data, system, role)

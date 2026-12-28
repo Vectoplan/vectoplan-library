@@ -10,11 +10,14 @@ from functools import lru_cache
 from pathlib import Path
 
 from extensions import db
+from src.library.services.estimates import direct_cost, proposals
 from flask import Blueprint, abort, jsonify, request
 from sqlalchemy.exc import IntegrityError
 
 work_catalog = Blueprint("work_catalog", __name__)
 UNITS = {
+    "lump": "psch",
+    "week": "Wo",
     "area": "m²",
     "gross": "m²",
     "volume": "m³",
@@ -88,8 +91,19 @@ def derived_works():
             ))
 
 
+@lru_cache(maxsize=1)
+def _standard_estimates():
+    return tuple(dict(clean(raw), directCost=direct_cost(raw)) for raw in proposals())
+
+
+def estimate_works():
+    from copy import deepcopy
+    for work in _standard_estimates():
+        yield deepcopy(work)
+
+
 def seed():
-    # Unpriced until reviewed by the account owner. No fictional rates in offers.
+    # Generic variants stay open until a specific product is selected.
     return [
         dict(
             id="mauerwerk-" + v["variant"],
@@ -131,7 +145,7 @@ def seed():
         )
         for v in variants()
         if v["family"].endswith(".mauerwerkswand")
-    ] + list(derived_works())
+    ] + list(derived_works()) + [clean(w) | {"directCost": w["directCost"]} for w in _standard_estimates() if w["role"] != "template"]
 
 
 def clean(raw):
@@ -169,6 +183,8 @@ def clean(raw):
             "scope",
             "layer",
             "libraryRevision",
+            "systemId", "productUid", "productRevision", "designRevision", "wallRole",
+            "priceStatus", "edition", "sampleCode",
             "lvTarget",
         )
     }
@@ -176,6 +192,11 @@ def clean(raw):
         raise ValueError("lvTarget")
     work["text"] = text("text", size=50000)
     work["currency"] = "EUR"
+    work["nonBearing"] = raw.get("nonBearing") is True
+    if work["priceStatus"] not in ("", "estimate", "confirmed"):
+        raise ValueError("priceStatus")
+    if work["sampleCode"] and not re.fullmatch(r"[0-9]{2}\.[0-9]{3}", work["sampleCode"]):
+        raise ValueError("sampleCode")
     work["thickness"] = number(raw.get("thickness"))
     work["cutoff"] = number(raw.get("cutoff")) or "0"
     if (
@@ -203,17 +224,22 @@ def clean(raw):
         }
         if row["component_type"] == "material" and entry.get("material_details"):
             details = entry["material_details"]
-            fields = ("product_uid", "manufacturer_id", "manufacturer", "product", "sku", "trade", "wiki")
+            fields = ("product_uid", "manufacturer_id", "manufacturer", "product", "sku", "trade", "wiki",
+                      "system_id", "product_revision", "procedure", "pack_size")
             row["material_details"] = {
                 k: text(k, details, 500 if k == "wiki" else 255) for k in fields if details.get(k)
             }
             if details.get("product_uid") and not all(row["material_details"].get(k)
                                                        for k in ("product", "manufacturer_id", "manufacturer")):
                 raise ValueError("product")
+        for field in ("factor_source", "rate_note"):
+            row[field] = text(field, entry)
         for field in ("rate_source", "rate_date", "rate_until"):
             row[field] = text(field, entry)
             if row[field] and field != "rate_source":
                 date.fromisoformat(row[field])
+        if row["rate_until"] and row["rate_date"] > row["rate_until"]:
+            raise ValueError("rate period")
         for field in ("quantity_per_unit", "unit_cost", "waste", "layer_mm"):
             row[field] = number(entry.get(field))
         if (
@@ -241,7 +267,7 @@ def update_resource_rates(works, work):
     def key(line):
         d = line.get("material_details") or {}
         return (line.get("resource"), line["unit"], line["component_type"],
-                d.get("product_uid"), d.get("manufacturer"), d.get("product"), d.get("sku"))
+                d.get("product_uid"), d.get("product_revision"), d.get("manufacturer"), d.get("product"), d.get("sku"))
 
     rates = {}
     for line in work["lines"]:
@@ -253,6 +279,7 @@ def update_resource_rates(works, work):
         for line in prior["lines"]:
             if key(line) in rates and rates[key(line)] != line["unit_cost"]:
                 line["unit_cost"] = rates[key(line)]
+                line["rate_note"] = ""
                 line["rate_source"] = work["source"]
                 line["rate_date"] = work["date"]
                 line["rate_until"] = work["until"]
@@ -280,12 +307,32 @@ def material_products():
     if term:
         q = q.filter(or_(*(field.icontains(term, autoescape=True) for field in
                            (Product.product_name, Product.sku, Product.brand, Manufacturer.name))))
-    rows = q.order_by(Manufacturer.name, Product.product_name, Product.uid).limit(101).all()
-    return jsonify(more=len(rows) > 100, items=[
-        dict(product_uid=p.uid, product=p.product_name, manufacturer_id=m.uid,
-             manufacturer=m.name, sku=p.sku, wiki=str((p.metadata_json or {}).get("wiki_path") or "")[:500])
-        for p, m in rows[:100]
-    ])
+    offset = request.args.get("offset", default=0, type=int)
+    if not 0 <= offset <= 2147483547:
+        abort(400)
+    # The standard register is shipped with the build. Only public identity fields cross
+    # the boundary. Never return the work, resource rates or supplier terms in this API.
+    standard = []
+    for work in proposals():
+        if not work.get("systemId"):
+            continue
+        article = next(l["material_details"] for l in work["lines"] if l["id"] == "brick")
+        if uid and uid != article["product_uid"]:
+            continue
+        if term.casefold() not in " ".join(article.get(k,"") for k in
+                ("product", "sku", "manufacturer", "system_id", "procedure")).casefold():
+            continue
+        standard.append({k: article[k] for k in ("product_uid","product","manufacturer_id","manufacturer",
+                         "system_id","procedure","product_revision","sku","pack_size") if k in article})
+    standard.sort(key=lambda a: (a["manufacturer"], a["product"], a["product_uid"]))
+    items = standard[offset:offset+101]
+    if len(items) <= 100:
+        rows = q.order_by(Manufacturer.name, Product.product_name, Product.uid).offset(
+            max(0, offset-len(standard))).limit(101-len(items)).all()
+        items.extend(dict(product_uid=p.uid, product=p.product_name, manufacturer_id=m.uid,
+                          manufacturer=m.name, sku=p.sku, wiki=str((p.metadata_json or {}).get("wiki_path") or "")[:500])
+                     for p, m in rows)
+    return jsonify(more=len(items)>100, nextOffset=offset+100 if len(items)>100 else None, items=items[:100])
 
 
 @work_catalog.route("/api/v1/cost-books/<tenant>", methods=["GET", "PUT"])
@@ -306,19 +353,44 @@ def book(tenant):
     latest = q.order_by(WorkCatalogRevision.revision.desc()).first()
     rev = latest.revision if latest else 0
     works = latest.works if latest else seed()
-    if latest and "revision" not in request.args:
+    defaults = {w["id"]: w for w in _standard_estimates()}
+    if not latest or request.method=="PUT" or "revision" not in request.args:
         existing = {w["id"] for w in works}
-        works = works + [w for w in derived_works() if w["id"] not in existing]
+        works = works + [w for w in [*derived_works(), *defaults.values()] if w["id"] not in existing]
     if request.method == "PUT":
         payload = request.get_json()
         if not isinstance(payload, dict):
             abort(400)
-        if payload.get("revision") != rev:
+        if type(payload.get("revision")) is not int or payload.get("revision") != rev:
             abort(409)
         try:
             work = clean(payload["work"])
         except (KeyError, AttributeError, ArithmeticError, ValueError, TypeError):
             abort(422)
+        original = defaults.get(work["id"])
+        # Tenant edits may change commercial terms, never silently rebind a recipe.
+        if original:
+            if [r["id"] for r in work["lines"]] != [r["id"] for r in original["lines"]]:
+                abort(422, "Zeilen des Standardrezepts müssen erhalten bleiben")
+            for line, base in zip(work["lines"], original["lines"]):
+                if (any(line.get(k) != base.get(k) for k in
+                        ("unit", "basis", "component_type", "resource", "material_details"))
+                        or line["quantity_per_unit"] is None or line["unit_cost"] is None
+                        or not Decimal(line["quantity_per_unit"])
+                        or (not Decimal(line["unit_cost"]) and not line["rate_note"])):
+                    abort(422, "Ressourcen und Einheiten des Standardrezepts prüfen")
+            for field in ("systemId", "productRevision", "productUid", "designRevision", "role",
+                          "wallRole", "nonBearing", "material", "sampleCode", "measure", "thickness",
+                          "phase", "scope", "edition", "priceStatus"):
+                if work[field] != original[field]:
+                    abort(422, "Rezeptidentität prüfen")
+        elif work.get("systemId") or work.get("sampleCode"):
+            abort(422, "Unbekanntes Produktrezept")
+        if not latest:
+            # Freeze the starting assumptions on the first write. A subsequent deployment
+            # must not silently change the original basis of a private quotation.
+            db.session.add(WorkCatalogRevision(
+                tenant=tenant, revision=0, works=works, created=datetime.now(timezone.utc)))
         work["revision"] = rev + 1
         from copy import deepcopy
 
@@ -326,6 +398,8 @@ def book(tenant):
         if payload.get("updateRates") is True:
             update_resource_rates(works, work)
         works.append(work)
+        # Freeze the calculated nominal amount together with the underlying resource inputs.
+        works = [dict(w, directCost=direct_cost(w)) if w.get("priceStatus") else w for w in works]
         rev += 1
         db.session.add(
             WorkCatalogRevision(
@@ -337,4 +411,8 @@ def book(tenant):
         except IntegrityError:
             db.session.rollback()
             abort(409)
+    samples = request.args.get("samples") == "1"
+    if not samples:
+        works = [w for w in works if w["role"] != "template"]
+    works = [dict(w, directCost=direct_cost(w)) if w.get("priceStatus") else w for w in works]
     return jsonify(revision=rev, works=works, variants=variants(), units=UNITS, lvTargets=lv_targets())

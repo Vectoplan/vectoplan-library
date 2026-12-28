@@ -32,3 +32,16 @@ def test_released_products_only(monkeypatch):
         dict(component_type="material",unit="St",basis="area",description="Stein",id="z",
              material_details=reply.json["items"][0])]))
     assert work["lines"][0]["material_details"]["manufacturer_id"]=="m1"
+    with app.app_context():
+        for i in range(5,111):
+            db.session.add(Product(id=i, uid="test"+str(i), manufacturer_org_id="m1", family_db_id=1,
+                                   product_name="Serie", sku=str(i), status="approved", visible=True))
+        db.session.commit()
+    headers={"X-Service-API-Key":"test"}
+    first=client.get(path,headers=headers).json
+    second=client.get(path+"?offset="+str(first["nextOffset"]),headers=headers).json
+    assert first["more"] and not second["more"]
+    assert len({i["product_uid"] for i in first["items"]+second["items"]})==126
+    s9=client.get(path+"?q=Dryfix",headers=headers).json
+    assert len(s9["items"])==2 and all(r["product_revision"] for r in s9["items"])
+    assert "unit_cost" not in str(s9) and "rate_source" not in str(s9)
